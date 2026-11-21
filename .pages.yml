@@ -1,1 +1,490 @@
-https://app.pagescms.org
+# ==========================================================================
+# Configuração do Pages CMS (https://app.pagescms.org) para o blog Plural
+# Permite editar textos, imagens, Álbum da Semana, artistas de pôsteres e
+# informações de contato de forma 100% visual pelo navegador, sem código.
+# ==========================================================================
+
+media:
+  input: assets/img
+  output: assets/img
+
+content:
+  # ------------------------------------------------------------------------
+  # 1. ESPAÇO PESSOAL: ÁLBUM DA SEMANA
+  # ------------------------------------------------------------------------
+  - name: album
+    label: Álbum da semana
+    type: file
+    path: data/album.json
+    format: json
+    fields:
+      - name: selo
+        label: Selo de destaque
+        type: string
+      - name: titulo
+        label: Nome do álbum
+        type: string
+        required: true
+      - name: artista
+        label: Artista / Banda
+        type: string
+        required: true
+      - name: descricao
+        label: Comentário sobre o álbum
+        type: text
+      - name: capa
+        label: Capa do álbum
+        type: image
+        required: true
+      - name: altCapa
+        label: Descrição acessível da capa (alt)
+        type: string
+      - name: spotifyUrl
+        label: Link do álbum no Spotify
+        type: string
+        required: true
+      - name: emailRecomendacoes
+        label: E-mail para receber recomendações
+        type: string
+
+  # ------------------------------------------------------------------------
+  # 2. SOBRE & CONTATO (ADA / adageovb)
+  # ------------------------------------------------------------------------
+  - name: sobre
+    label: Sobre & Contato
+    type: file
+    path: data/sobre.json
+    format: json
+    fields:
+      - name: nomeBlog
+        label: Nome do blog
+        type: string
+      - name: criadora
+        label: Nome da criadora (perfil)
+        type: string
+      - name: tituloSobre
+        label: Título da apresentação
+        type: string
+      - name: bioParagrafo1
+        label: Primeiro parágrafo (Quem está por trás disso)
+        type: text
+      - name: bioParagrafo2
+        label: Segundo parágrafo (Quem está por trás disso)
+        type: text
+      - name: cargoEquipe
+        label: Rótulo no card da autora
+        type: string
+      - name: nomeEquipe
+        label: Nome no card da autora
+        type: string
+      - name: resumoEquipe
+        label: Descrição curta no card da autora
+        type: text
+      - name: fatosPerfil
+        label: Etiquetas do perfil (idade, signo, cinema...)
+        type: string
+        list: true
+      - name: chamadaContato
+        label: Frase de convite da seção Contato
+        type: string
+      - name: email
+        label: E-mail de contato
+        type: string
+      - name: instagramHandle
+        label: "@ do Instagram"
+        type: string
+      - name: instagramUrl
+        label: Link do Instagram
+        type: string
+
+  # ------------------------------------------------------------------------
+  # 3. LINGUAGEM PUBLICITÁRIA (VERDE)
+  # ------------------------------------------------------------------------
+  - name: publicitaria
+    label: "1 · Linguagem Publicitária"
+    type: file
+    path: data/linguagens/publicitaria.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título do artigo
+        type: string
+        required: true
+      - name: subtitulo
+        label: Subtítulo
+        type: text
+      - name: resumo
+        label: Resumo (card da home)
+        type: text
+      - name: data
+        label: Data exibida
+        type: string
+      - name: tempoLeitura
+        label: Tempo de leitura
+        type: string
+      - name: imagemCapa
+        label: Imagem de capa (home)
+        type: image
+      - name: altCapa
+        label: Texto alternativo da capa
+        type: string
+      - name: sinteseTecnica
+        label: Síntese técnica
+        type: text
+      - name: conteudo
+        label: Parágrafos do artigo
+        type: text
+        list: true
+      - name: artboard
+        label: Painel visual (Publicitária)
+        type: object
+        fields:
+          - name: tag
+            label: Etiqueta da linguagem
+            type: string
+          - name: nomeDestaque
+            label: Nome em destaque
+            type: string
+          - name: arroba
+            label: Perfil (@)
+            type: string
+          - name: bioOriginal
+            label: Biografia no bloco verde
+            type: text
+          - name: textoCentroOriginal
+            label: Parágrafos do bloco branco central
+            type: text
+            list: true
+          - name: imgInstagram
+            label: Print do Instagram
+            type: image
+          - name: campanha1Img
+            label: Foto da campanha 1
+            type: image
+          - name: campanha1Legenda
+            label: Legenda da campanha 1
+            type: string
+          - name: campanha2Img
+            label: Foto da campanha 2
+            type: image
+          - name: campanha2Legenda
+            label: Legenda da campanha 2
+            type: string
+
+  # ------------------------------------------------------------------------
+  # 4. LINGUAGEM FOTOGRÁFICA (PRETA)
+  # ------------------------------------------------------------------------
+  - name: fotografia
+    label: "2 · Linguagem Fotográfica"
+    type: file
+    path: data/linguagens/fotografia.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título do artigo
+        type: string
+        required: true
+      - name: subtitulo
+        label: Subtítulo
+        type: text
+      - name: resumo
+        label: Resumo (card da home)
+        type: text
+      - name: data
+        label: Data exibida
+        type: string
+      - name: tempoLeitura
+        label: Tempo de leitura
+        type: string
+      - name: imagemCapa
+        label: Imagem de capa (home)
+        type: image
+      - name: altCapa
+        label: Texto alternativo da capa
+        type: string
+      - name: sinteseTecnica
+        label: Síntese técnica
+        type: text
+      - name: conteudo
+        label: Parágrafos do artigo
+        type: text
+        list: true
+      - name: artboard
+        label: Painel visual (Fotográfica + Vídeos Gawx)
+        type: object
+        fields:
+          - name: tag
+            label: Etiqueta da linguagem
+            type: string
+          - name: imgColagem
+            label: Imagem da colagem de polaroids
+            type: image
+          - name: citacaoOriginal
+            label: Frase de destaque
+            type: text
+          - name: imgCurta
+            label: Imagem da polaroid que desce no scroll
+            type: image
+          - name: legendaManuscrita
+            label: Legenda da polaroid
+            type: string
+          - name: tituloInicioFotografia
+            label: Título do bloco sobre fotografia
+            type: string
+          - name: textoInicioFotografia
+            label: Texto sobre como começou na fotografia
+            type: text
+          - name: textoCurtaOriginal
+            label: Texto sobre GAWX e referências
+            type: text
+          - name: canalGawxUrl
+            label: Link do canal do YouTube
+            type: string
+          - name: tituloVideos
+            label: Título da seção de vídeos
+            type: string
+          - name: videos
+            label: Vídeos recomendados
+            type: object
+            list: true
+            fields:
+              - name: titulo
+                label: Título do vídeo
+                type: string
+              - name: descricao
+                label: Descrição curta
+                type: text
+              - name: meta
+                label: Metadados (visualizações / canal)
+                type: string
+              - name: img
+                label: Miniatura do vídeo
+                type: image
+              - name: youtubeId
+                label: ID do YouTube (11 caracteres após watch?v=)
+                type: string
+
+  # ------------------------------------------------------------------------
+  # 5. LINGUAGEM DOCUMENTAL (BRANCA)
+  # ------------------------------------------------------------------------
+  - name: documental
+    label: "3 · Linguagem Documental"
+    type: file
+    path: data/linguagens/documental.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título do artigo
+        type: string
+        required: true
+      - name: subtitulo
+        label: Subtítulo
+        type: text
+      - name: resumo
+        label: Resumo (card da home)
+        type: text
+      - name: data
+        label: Data exibida
+        type: string
+      - name: tempoLeitura
+        label: Tempo de leitura
+        type: string
+      - name: imagemCapa
+        label: Imagem de capa (home)
+        type: image
+      - name: altCapa
+        label: Texto alternativo da capa
+        type: string
+      - name: sinteseTecnica
+        label: Síntese técnica
+        type: text
+      - name: conteudo
+        label: Parágrafos do artigo
+        type: text
+        list: true
+      - name: artboard
+        label: Painel visual (Documental)
+        type: object
+        fields:
+          - name: tag
+            label: Etiqueta da linguagem
+            type: string
+          - name: tituloGrande
+            label: Título principal
+            type: string
+          - name: subtituloArtista
+            label: Subtítulo / Artista
+            type: string
+          - name: ascii1Img
+            label: Imagem ASCII 1
+            type: image
+          - name: ascii2Img
+            label: Imagem ASCII 2
+            type: image
+          - name: textoDocumentalOriginal
+            label: Parágrafos de destaque
+            type: text
+            list: true
+          - name: imgEvolucao
+            label: Imagem na moldura tracejada
+            type: image
+
+  # ------------------------------------------------------------------------
+  # 6. LINGUAGEM POÉTICA (AZUL)
+  # ------------------------------------------------------------------------
+  - name: poetica
+    label: "4 · Linguagem Poética"
+    type: file
+    path: data/linguagens/poetica.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título do artigo
+        type: string
+        required: true
+      - name: subtitulo
+        label: Subtítulo
+        type: text
+      - name: resumo
+        label: Resumo (card da home)
+        type: text
+      - name: data
+        label: Data exibida
+        type: string
+      - name: tempoLeitura
+        label: Tempo de leitura
+        type: string
+      - name: imagemCapa
+        label: Imagem de capa (home)
+        type: image
+      - name: altCapa
+        label: Texto alternativo da capa
+        type: string
+      - name: sinteseTecnica
+        label: Síntese técnica
+        type: text
+      - name: conteudo
+        label: Parágrafos do artigo
+        type: text
+        list: true
+      - name: artboard
+        label: Painel visual (Poética + Nights)
+        type: object
+        fields:
+          - name: tag
+            label: Etiqueta da linguagem
+            type: string
+          - name: tituloGrande
+            label: Título gigante (artista)
+            type: string
+          - name: imgCapaAlbum
+            label: Capa do álbum
+            type: image
+          - name: spotifyTrackUrl
+            label: Link da faixa no Spotify
+            type: string
+          - name: spotifyAriaLabel
+            label: Texto acessível do link do Spotify
+            type: string
+          - name: textoOriginal
+            label: Parágrafos iniciais
+            type: text
+            list: true
+          - name: analiseNights
+            label: Seção sobre a música (Nights)
+            type: object
+            fields:
+              - name: titulo
+                label: Título da seção
+                type: string
+              - name: paragrafos
+                label: Parágrafos da análise (sem letra)
+                type: text
+                list: true
+              - name: verLetraUrl
+                label: Link do botão "Ver a letra"
+                type: string
+
+  # ------------------------------------------------------------------------
+  # 7. LINGUAGEM FICÇÃO (PÔSTERES ALTERNATIVOS DA SEMANA)
+  # ------------------------------------------------------------------------
+  - name: ficcao
+    label: "5 · Linguagem Ficção (Pôsteres)"
+    type: file
+    path: data/linguagens/ficcao.json
+    format: json
+    fields:
+      - name: titulo
+        label: Título do artigo
+        type: string
+        required: true
+      - name: subtitulo
+        label: Subtítulo
+        type: text
+      - name: resumo
+        label: Resumo (card da home)
+        type: text
+      - name: data
+        label: Data exibida
+        type: string
+      - name: tempoLeitura
+        label: Tempo de leitura
+        type: string
+      - name: imagemCapa
+        label: Imagem de capa (home)
+        type: image
+      - name: altCapa
+        label: Texto alternativo da capa
+        type: string
+      - name: sinteseTecnica
+        label: Síntese técnica
+        type: text
+      - name: conteudo
+        label: Parágrafos do artigo
+        type: text
+        list: true
+      - name: artboard
+        label: Artista da semana, pôsteres e Letterboxd
+        type: object
+        fields:
+          - name: tag
+            label: Etiqueta da linguagem
+            type: string
+          - name: artista
+            label: Título do artista
+            type: string
+          - name: artistaHandle
+            label: "@ do artista"
+            type: string
+          - name: artistaContatoUrl
+            label: Link de contato do artista
+            type: string
+          - name: tituloPainel
+            label: Título do painel
+            type: string
+          - name: textoSidebar
+            label: Texto da barra lateral preta
+            type: text
+          - name: letterboxdUrl
+            label: Link do seu Letterboxd
+            type: string
+          - name: posters
+            label: Pôsteres exibidos
+            type: object
+            list: true
+            fields:
+              - name: titulo
+                label: Nome do filme
+                type: string
+              - name: ano
+                label: Ano de lançamento
+                type: string
+              - name: diretor
+                label: Diretor(a)
+                type: string
+              - name: img
+                label: Imagem do pôster
+                type: image
+              - name: alt
+                label: Descrição acessível do pôster
+                type: string
