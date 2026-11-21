@@ -1,0 +1,39 @@
+{
+  "id": "abstract-ian-spalter-instagram",
+  "nomeCurto": "Documental",
+  "titulo": "Linguagem documental em Abstract: processo e iteração no design digital",
+  "subtitulo": "O episódio de Ian Spalter revela como pesquisa, redução formal e testes sustentam o redesign do ícone do Instagram.",
+  "categoria": "Linguagem documental",
+  "tema": "documental",
+  "data": "12 nov 2026",
+  "dataISO": "2026-11-12",
+  "tempoLeitura": "5 min de leitura",
+  "autor": "adageovb",
+  "imagemCapa": "assets/img/instagram-evolution.jpg",
+  "altCapa": "Linha do tempo da evolução do ícone do Instagram entre 2010, 2011 e 2016, saindo da câmera realista para o gradiente minimalista.",
+  "corCard": "#12151E",
+  "corTextoCard": "#FFFFFF",
+  "resumo": "A linguagem documental expõe o método por trás da peça final. A partir do episódio de Ian Spalter em 'Abstract: The Art of Design', analisamos a transição do esqueumorfismo ao flat design no Instagram.",
+  "sinteseTecnica": "Linguagem: Documental · Função: registrar processos, método e contexto real de criação · Suporte: série audiovisual em streaming, estudos gráficos e ícones de interface mobile · Recursos-chave: síntese formal, iteração e redução geométrica.",
+  "artboard": {
+    "tag": "Linguagem documental",
+    "tituloGrande": "ABSTRACT: THE ART OF DESIGN",
+    "subtituloArtista": "IAN SPALTER",
+    "ascii1Img": "assets/img/abstract-ascii-ian.png",
+    "ascii1Alt": "Retrato de Ian Spalter traduzido em arte ASCII monocromática sobre fundo escuro.",
+    "ascii2Img": "assets/img/abstract-ascii-ig.png",
+    "ascii2Alt": "Ícone da câmera do Instagram traduzido em arte ASCII monocromática sobre fundo escuro.",
+    "textoDocumentalOriginal": [
+      "O documentário mostra o que o resultado final esconde. No episódio dedicado a Ian Spalter, a câmera acompanha o design de produtos digitais, entre eles o redesign do ícone e da interface do Instagram.",
+      "Uma decisão pequena sobre forma, cor ou simplificação chega a milhões de usuários. Por trás dela há pesquisa, rascunhos, testes, erros e revisões. O design aparece como método e iteração, não apenas como inspiração."
+    ],
+    "imgEvolucao": "assets/img/instagram-evolution.jpg",
+    "altEvolucao": "Evolução histórica do logotipo do Instagram mostrando as versões de 2010, 2010, 2011 e 2016."
+  },
+  "conteudo": [
+    "A linguagem documental tem como função principal investigar, registrar e tornar visíveis processos reais, priorizando transparência e contexto. Quando aplicada ao universo do design — como na série 'Abstract: The Art of Design' — ela cumpre um papel educativo decisivo para estudantes, profissionais e usuários comuns: desmontar o mito da inspiração instantânea e revelar o design como disciplina baseada em método, hipóteses e validação.",
+    "No episódio dedicado a Ian Spalter, o foco recai sobre o design de produto digital, cujo suporte é a tela de smartphones em escala global. A peça central analisada é a evolução do ícone do Instagram entre 2010 e 2016. As primeiras versões adotavam o esqueumorfismo (estilo gráfico que imita texturas, sombras e volumes de objetos físicos, como o couro e a lente de uma câmera retrô). Embora marcante no início dos smartphones, esse excesso de detalhe comprometia a redução do ícone em telas de diferentes densidades e já não refletia a diversidade de conteúdo da plataforma.",
+    "A solução de 2016 aplicou princípios de síntese formal e flat design (estética bidimensional de formas geométricas limpas). O processo documentado mostra centenas de esboços feitos em equipe para identificar os elementos mínimos indispensáveis à memória visual do público: o contorno quadrado arredondado, a lente circular e o visor superior. Para manter reconhecimento emocional sem o realismo antigo, o arco-íris discreto do ícone anterior foi traduzido em um gradiente vibrante que serve de fundo para o pictograma branco.",
+    "Nas peças gráficas em arte ASCII apresentadas na abertura deste artigo — que reduzem o retrato de Spalter e a própria câmera a uma malha de caracteres tipográficos — reforça-se visualmente essa mesma tese documental: toda interface digital é construída por unidades discretas e escolhas estruturais. O bom design de produto nasce da iteração (ciclos contínuos de prototipagem, teste e revisão), garantindo clareza funcional para milhões de pessoas."
+  ]
+}

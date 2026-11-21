@@ -1,0 +1,3544 @@
+/* ==========================================================================
+   ADAGEOVB — Blog de Design & Linguagens Visuais
+   Folha de estilos principal (CSS3 puro, abordagem Mobile First)
+   Cores, tipografia e grids extraídos fielmente do arquivo "blog ada.ai".
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIÁVEIS CSS (:root)
+   Todas as cores, fontes, espaçamentos, bordas e transições centralizadas.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta principal (Página 1 — Home / Capa) */
+  --cor-papel: #F4EDDC;
+  --cor-papel-tag: #E9E2D2;
+  --cor-azul: #0068FF;
+  --cor-azul-escuro: #004EC2;
+  --cor-verde-neon: #00FF00;
+  --cor-laranja-estrela: #FF9528;
+  --cor-carmesim: #C1272C;
+  --cor-preto: #000000;
+  --cor-tinta: #111111;
+  --cor-branco: #FFFFFF;
+
+  /* Paleta da espiral "design" (4 anéis concêntricos da Página 1) */
+  --cor-espiral-1: #00FF00;
+  --cor-espiral-2: #FF0000;
+  --cor-espiral-3: #8A1C7C;
+  --cor-espiral-4: #FF6DB0;
+
+  /* Paletas específicas das 5 Linguagens (extraídas das artboards do blog ada.ai) */
+  --cor-publicitaria: #3CD261;
+  --cor-publicitaria-verde: var(--cor-publicitaria);
+  --cor-fotografia: #000000;
+  --cor-fotografia-fundo: var(--cor-fotografia);
+  --cor-ficcao: #6B1010;
+  --cor-ficcao-vinho: var(--cor-ficcao);
+  --cor-ficcao-laranja: #F05A23;
+  --cor-documental: #12151E;
+  --cor-documental-fundo: #FFFFFF;
+  --cor-documental-card: var(--cor-documental);
+  --cor-poetica: #0068FF;
+  --cor-poetica-cinza: #E2E5E4;
+
+  /* Variáveis globais por página (--bg, --texto, --destaque) */
+  --bg: var(--cor-papel);
+  --texto: var(--cor-tinta);
+  --destaque: var(--cor-azul);
+  --borda-pagina: rgba(17, 17, 17, 0.85);
+
+  /* Tokens dinâmicos do tema ativo (herdados por toda a página da aba) */
+  --tema-principal: var(--cor-azul);
+  --tema-sobre-principal: var(--cor-branco);
+  --tema-texto-destaque: var(--cor-azul-escuro);
+  --tema-borda-destaque: var(--cor-verde-neon);
+  --tema-superficie-suave: var(--cor-papel-tag);
+
+  /* Estados de interface e acessibilidade */
+  --cor-erro: #C1272C;
+  --cor-sucesso: #178A3E;
+  --cor-foco: var(--tema-principal);
+
+  /* Tipografia única em todo o site: Bitcount Prop Single (versão Single)
+     Hierarquia controlada exclusivamente pelo peso (font-weight) */
+  --fonte-principal: "Bitcount Prop Single", monospace;
+  --fonte-titulo: var(--fonte-principal);
+  --fonte-subtitulo: var(--fonte-principal);
+  --fonte-display: var(--fonte-principal);
+  --fonte-corpo: var(--fonte-principal);
+  --fonte-mono: var(--fonte-principal);
+  --fonte-manuscrita: var(--fonte-principal);
+
+  /* Pesos tipográficos centralizados (títulos leves em pontos, corpo mais legível) */
+  --peso-detalhe: 200;
+  --peso-titulo: 300;
+  --peso-subtitulo: 400;
+  --peso-menu: 400;
+  --peso-corpo: 500;
+
+  /* Escala tipográfica fluida */
+  --texto-xs: 0.82rem;
+  --texto-sm: 0.94rem;
+  --texto-base: 1.06rem;
+  --texto-md: 1.2rem;
+  --texto-lg: clamp(1.38rem, 2.2vw, 1.9rem);
+  --texto-xl: clamp(1.9rem, 3.6vw, 3.15rem);
+  --texto-xxl: clamp(2.4rem, 6vw, 5.2rem);
+
+  /* Espaçamentos */
+  --espaco-2xs: 0.25rem;
+  --espaco-xs: 0.5rem;
+  --espaco-sm: 0.85rem;
+  --espaco-md: 1.25rem;
+  --espaco-lg: 2rem;
+  --espaco-xl: 3rem;
+  --espaco-2xl: 4.5rem;
+
+  /* Bordas e raios */
+  --borda-tracejada: 1.5px dashed var(--cor-tinta);
+  --borda-tracejada-grossa: 2.5px dashed var(--cor-preto);
+  --borda-neon: 2px solid var(--cor-verde-neon);
+  --borda-solida: 1.5px solid var(--cor-preto);
+  --raio-zero: 0px;
+  --raio-sm: 4px;
+  --raio-pill: 999px;
+  --raio-card-brutal: 28px;
+
+  /* Largura máxima e ritmo */
+  --container-max: 1380px;
+  --altura-marquee: 56px;
+
+  /* Transições suaves */
+  --transicao-rapida: 180ms ease;
+  --transicao-media: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index */
+  --z-base: 1;
+  --z-nav: 40;
+  --z-menu-mobile: 50;
+  --z-skip: 100;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET E BASE SEMÂNTICA
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fonte-corpo);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-corpo);
+  line-height: 1.65;
+  letter-spacing: 0.012em;
+  color: var(--texto);
+  background-color: var(--bg);
+  /* Textura sutil de papel editorial na home */
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(17, 17, 17, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   TEMAS DE PÁGINA INTEIRA POR LINGUAGEM (aplicados no <body> em post.html)
+   Cada classe aplica a cor exata da respectiva artboard do .AI em TODA a página.
+   -------------------------------------------------------------------------- */
+body.is-linguagem-page {
+  background-image: none;
+}
+
+body.is-linguagem-page .site-header,
+body.is-linguagem-page .marquee-band,
+body.is-linguagem-page .nav-menu,
+body.is-linguagem-page .site-footer {
+  background-color: var(--bg);
+  color: var(--texto);
+  border-color: var(--borda-pagina);
+}
+
+body.is-linguagem-page .site-header,
+body.is-linguagem-page .site-footer,
+body.is-linguagem-page main {
+  position: relative;
+  z-index: 2;
+}
+
+body.is-linguagem-page .brand-link,
+body.is-linguagem-page .menu-toggle {
+  background-color: transparent;
+  color: var(--texto);
+  border-color: var(--borda-pagina);
+}
+
+body.is-linguagem-page .menu-toggle-bar {
+  background-color: var(--texto);
+}
+
+body.is-linguagem-page .footer-inner,
+body.is-linguagem-page .footer-col,
+body.is-linguagem-page .post-breadcrumb-bar,
+body.is-linguagem-page .article-body-wrapper,
+body.is-linguagem-page .article-header-meta,
+body.is-linguagem-page .post-pagination {
+  border-color: var(--borda-pagina);
+}
+
+/* 3.1 Publicitária — Verde exato da artboard (#3CD261) na página inteira */
+body.tema-publicitaria {
+  --bg: var(--cor-publicitaria);
+  --texto: #000000;
+  --destaque: #000000;
+  --borda-pagina: #000000;
+  --tema-principal: #000000;
+  --tema-sobre-principal: #FFFFFF;
+  --tema-texto-destaque: #000000;
+  --tema-borda-destaque: #000000;
+  --tema-superficie-suave: rgba(255, 255, 255, 0.88);
+}
+
+body.tema-publicitaria .marquee-item {
+  color: #000000;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+body.tema-publicitaria .article-body-wrapper {
+  background-color: transparent;
+}
+
+/* 3.2 Fotográfica — Preto absoluto da artboard (#000000) na página inteira */
+body.tema-fotografia {
+  --bg: var(--cor-fotografia);
+  --texto: #FFFFFF;
+  --destaque: #FFFFFF;
+  --borda-pagina: rgba(255, 255, 255, 0.32);
+  --tema-principal: #FFFFFF;
+  --tema-sobre-principal: #000000;
+  --tema-texto-destaque: #FFFFFF;
+  --tema-borda-destaque: #FFFFFF;
+  --tema-superficie-suave: #141414;
+}
+
+body.tema-fotografia .marquee-item {
+  color: #FFFFFF;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+body.tema-fotografia .article-header-meta,
+body.tema-fotografia .article-prose p {
+  color: #F2F2F2;
+}
+
+body.tema-fotografia .article-lead,
+body.tema-fotografia .pagination-card {
+  background-color: #111111;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.28);
+}
+
+body.tema-fotografia .pagination-card:hover {
+  background-color: #1D1D1D;
+  box-shadow: 7px 7px 0 #FFFFFF;
+}
+
+body.tema-fotografia .article-note-box {
+  background-color: #141414;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 3.3 Documental — Branco puro da artboard (#FFFFFF) na página inteira */
+body.tema-documental {
+  --bg: var(--cor-documental-fundo);
+  --texto: #111111;
+  --destaque: var(--cor-documental);
+  --borda-pagina: #111111;
+  --tema-principal: var(--cor-documental);
+  --tema-sobre-principal: #FFFFFF;
+  --tema-texto-destaque: var(--cor-documental);
+  --tema-borda-destaque: var(--cor-documental);
+  --tema-superficie-suave: #F2F4F7;
+}
+
+body.tema-documental .marquee-item {
+  color: #12151E;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+/* 3.4 Poética — Azul cobalto da artboard (#0068FF) na página inteira */
+body.tema-poetica {
+  --bg: var(--cor-poetica);
+  --texto: #FFFFFF;
+  --destaque: #00FF00;
+  --borda-pagina: rgba(255, 255, 255, 0.45);
+  --tema-principal: #000000;
+  --tema-sobre-principal: #FFFFFF;
+  --tema-texto-destaque: #FFFFFF;
+  --tema-borda-destaque: #00FF00;
+  --tema-superficie-suave: rgba(0, 0, 0, 0.22);
+}
+
+body.tema-poetica .marquee-item {
+  color: #00FF00;
+  -webkit-text-stroke: 0.6px #000000;
+  text-shadow: none;
+}
+
+body.tema-poetica .article-header-meta,
+body.tema-poetica .article-prose p {
+  color: #FFFFFF;
+}
+
+body.tema-poetica .article-lead {
+  background-color: rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
+  border-left-color: #00FF00;
+}
+
+body.tema-poetica .pagination-card {
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+body.tema-poetica .pagination-card:hover {
+  background-color: #000000;
+  box-shadow: 7px 7px 0 #00FF00;
+}
+
+body.tema-poetica .article-note-box {
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 2px solid #00FF00;
+}
+
+/* 3.5 Ficção — Vinho exato da artboard (#6B1010) + Laranja (#F05A23) na página inteira */
+body.tema-ficcao {
+  --bg: var(--cor-ficcao);
+  --texto: #FFF3EC;
+  --destaque: var(--cor-ficcao-laranja);
+  --borda-pagina: #000000;
+  --tema-principal: var(--cor-ficcao-laranja);
+  --tema-sobre-principal: #000000;
+  --tema-texto-destaque: var(--cor-ficcao-laranja);
+  --tema-borda-destaque: var(--cor-ficcao-laranja);
+  --tema-superficie-suave: #140404;
+}
+
+body.tema-ficcao .marquee-item {
+  color: var(--cor-ficcao-laranja);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+
+body.tema-ficcao .article-header-meta {
+  color: #F7C7B2;
+}
+
+body.tema-ficcao .article-prose p {
+  color: #FFF3EC;
+}
+
+body.tema-ficcao .article-lead {
+  background-color: #000000;
+  color: #FFF3EC;
+  border-left: 5px solid var(--cor-ficcao-laranja);
+}
+
+body.tema-ficcao .article-note-box {
+  background-color: #000000;
+  color: #FFF3EC;
+  border: 2px solid var(--cor-ficcao-laranja);
+  box-shadow: 6px 6px 0 #000000;
+}
+
+body.tema-ficcao .article-note-box strong {
+  color: var(--cor-ficcao-laranja);
+}
+
+body.tema-ficcao .pagination-card {
+  background-color: #000000;
+  color: #FFF3EC;
+  border: 2px solid var(--cor-ficcao-laranja);
+  box-shadow: 4px 4px 0 #000000;
+}
+
+body.tema-ficcao .pagination-card:hover {
+  background-color: #1A0505;
+  box-shadow: 7px 7px 0 var(--cor-ficcao-laranja);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+}
+
+/* Foco visível acessível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 3px;
+}
+
+/* Link de pular para o conteúdo principal (acessibilidade) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--espaco-md);
+  z-index: var(--z-skip);
+  padding: var(--espaco-xs) var(--espaco-md);
+  background: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border: 2px solid var(--tema-borda-destaque);
+  font-family: var(--fonte-display);
+  font-weight: var(--peso-menu);
+  transition: top var(--transicao-rapida);
+}
+
+.skip-link:focus {
+  top: var(--espaco-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. CABEÇALHO GLOBAL — FAIXA MARQUEE "ADAGEOVB" + NAVEGAÇÃO
+   Reproduz a faixa superior verde-neon com contorno azul da Página 1.
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background-color: var(--cor-papel);
+  border-bottom: var(--borda-tracejada);
+}
+
+/* Faixa tipográfica contínua ADAGEOVB */
+.marquee-band {
+  overflow: hidden;
+  border-bottom: var(--borda-tracejada);
+  padding: 0.45rem 0;
+  background-color: var(--cor-papel);
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.2rem;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.35rem, 2.5vw, 2.05rem);
+  font-weight: var(--peso-titulo);
+  letter-spacing: 0.14em;
+  color: var(--cor-verde-neon);
+  /* Contorno azul característico dos pontos de adageovb no arquivo .ai */
+  -webkit-text-stroke: 0.7px var(--cor-azul);
+  text-shadow: 0 0 1px rgba(0, 104, 255, 0.35);
+  white-space: nowrap;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Barra de navegação abaixo do marquee */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.65rem var(--espaco-md);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--fonte-display);
+  font-size: 1.05rem;
+  font-weight: var(--peso-titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  background: var(--cor-papel-tag);
+  border: 1px dashed var(--cor-tinta);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.brand-link:hover {
+  background: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  transform: translateY(-1px);
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tema-principal);
+  border: 1.5px solid var(--cor-preto);
+  flex-shrink: 0;
+}
+
+/* Botão hambúrguer (visível no mobile) */
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 40px;
+  background: var(--cor-papel-tag);
+  border: var(--borda-solida);
+  padding: 0;
+  transition: background-color var(--transicao-rapida);
+}
+
+.menu-toggle:hover {
+  background: var(--tema-principal);
+}
+
+.menu-toggle:hover .menu-toggle-bar {
+  background-color: var(--tema-sobre-principal);
+}
+
+.menu-toggle-bar {
+  width: 22px;
+  height: 2px;
+  background-color: var(--cor-preto);
+  transition: transform var(--transicao-rapida), opacity var(--transicao-rapida);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Lista de links de navegação (mobile primeiro: menu recolhível) */
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-menu-mobile);
+  background-color: var(--cor-papel);
+  border-bottom: var(--borda-tracejada);
+  padding: var(--espaco-md);
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.nav-menu.is-open {
+  display: flex;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--fonte-corpo);
+  font-size: 0.92rem;
+  font-weight: var(--peso-menu);
+  letter-spacing: 0.02em;
+  border: 1px dashed transparent;
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.nav-link:hover {
+  background-color: var(--tema-superficie-suave);
+  border-color: var(--tema-principal);
+  color: var(--tema-texto-destaque);
+}
+
+.nav-link[aria-current="page"] {
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border: 1.5px solid var(--tema-borda-destaque);
+}
+
+/* --------------------------------------------------------------------------
+   3B. PRIMEIRA PÁGINA MINIMALISTA (index.html) — APENAS "Plural" NO CÍRCULO
+   Tela cheia #0068FF com o círculo grande e fluido + menu discreto no canto.
+   Sem ticker "adageovb", textos extras ou decorações concorrentes.
+   -------------------------------------------------------------------------- */
+body.page-landing {
+  background-color: var(--cor-papel);
+  color: var(--cor-tinta);
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.plural-landing {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--cor-azul);
+  border-bottom: var(--borda-tracejada);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  overflow: hidden;
+}
+
+/* Círculo grande e fluido com régua/tracinhos radiais girando continuamente */
+.plural-circle-wrap {
+  position: relative;
+  width: clamp(270px, 78vmin, 720px);
+  height: clamp(270px, 78vmin, 720px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* SVG com círculo + tracinhos radiais girando devagar em loop infinito */
+.plural-dial-svg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  pointer-events: none;
+  animation: plural-dial-spin 42s linear infinite;
+  will-change: transform;
+}
+
+@keyframes plural-dial-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.plural-canvas {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  height: 88%;
+  display: block;
+  border-radius: 50%;
+}
+
+/* Botão de menu mínimo e discreto no canto superior direito */
+.landing-menu-btn {
+  position: fixed;
+  top: clamp(1rem, 2.5vw, 1.75rem);
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: rgba(0, 0, 0, 0.14);
+  border: 1.5px solid rgba(0, 255, 0, 0.7);
+  border-radius: 50%;
+  padding: 0;
+  transition: background-color var(--transicao-rapida), transform var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.landing-menu-btn:hover {
+  background-color: var(--cor-verde-neon);
+  border-color: var(--cor-verde-neon);
+  transform: scale(1.06);
+}
+
+.landing-menu-bar {
+  width: 18px;
+  height: 2px;
+  background-color: var(--cor-verde-neon);
+  transition: transform var(--transicao-rapida), opacity var(--transicao-rapida), background-color var(--transicao-rapida);
+}
+
+.landing-menu-btn:hover .landing-menu-bar {
+  background-color: var(--cor-azul);
+}
+
+.landing-menu-btn[aria-expanded="true"] .landing-menu-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.landing-menu-btn[aria-expanded="true"] .landing-menu-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.landing-menu-btn[aria-expanded="true"] .landing-menu-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Gaveta discreta de navegação da primeira página */
+.landing-drawer {
+  position: fixed;
+  top: clamp(4.2rem, 8vh, 5rem);
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 55;
+  width: min(86vw, 280px);
+  background-color: var(--cor-papel);
+  color: var(--cor-tinta);
+  border: 2px solid var(--cor-preto);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
+  padding: var(--espaco-md);
+  display: none;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.landing-drawer.is-open {
+  display: flex;
+}
+
+.landing-drawer-label {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cor-azul-escuro);
+  padding: 0.35rem 0.5rem 0.15rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.25);
+  margin-top: 0.25rem;
+}
+
+.landing-drawer-label:first-child {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.landing-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.48rem 0.65rem;
+  font-family: var(--fonte-corpo);
+  font-size: 0.9rem;
+  font-weight: var(--peso-menu);
+  color: var(--cor-tinta);
+  border: 1px dashed transparent;
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.landing-drawer-link:hover {
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  border-color: var(--cor-preto);
+}
+
+/* --------------------------------------------------------------------------
+   3C. ANIMAÇÃO INTERATIVA DA PALAVRA "design" (ex.: "tudo é design")
+   Gira e aumenta suavemente ao entrar na viewport ou acompanhar o cursor.
+   -------------------------------------------------------------------------- */
+.magic-design {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  padding: 0.04em 0.3em;
+  border-bottom: 2px dashed currentColor;
+  transform-origin: center center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color var(--transicao-rapida), background-color var(--transicao-rapida);
+  cursor: pointer;
+  will-change: transform;
+}
+
+.magic-design.is-entering {
+  animation: design-pop-spin 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magic-design.is-hovered {
+  background-color: var(--cor-verde-neon);
+  color: var(--cor-preto);
+  border-bottom-color: var(--cor-preto);
+}
+
+@keyframes design-pop-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  45% {
+    transform: rotate(14deg) scale(1.22);
+  }
+  75% {
+    transform: rotate(-7deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO DA HOME — REPRODUÇÃO FIEL DA PÁGINA 1 DO "blog ada.ai"
+   Grid arquitetônico com linhas tracejadas:
+   Coluna 1: Espiral "design" + barra azul inferior
+   Coluna 2: Bloco azul "SOBRE NÓS" com 3 estrelas laranja
+   Coluna 3: "ALBUM DA SEMANA" (Night Tapes)
+   Faixa inferior direita: Relógio de Brasília + Data
+   -------------------------------------------------------------------------- */
+.hero-grid-wrapper {
+  border-bottom: var(--borda-tracejada);
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+}
+
+/* Célula esquerda: Espiral tipográfica "design" ampliada com rotação contínua alternada */
+.hero-spiral-cell {
+  padding: var(--espaco-md) var(--espaco-md) var(--espaco-md);
+  border-bottom: var(--borda-tracejada);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+}
+
+.design-spiral-box {
+  width: min(100%, 540px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transicao-media);
+}
+
+.design-spiral-box:hover {
+  transform: scale(1.04);
+}
+
+.design-spiral-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spiral-ring {
+  transform-origin: 220px 220px;
+}
+
+.spiral-ring--1 {
+  animation: spiral-cw 28s linear infinite;
+}
+
+.spiral-ring--2 {
+  animation: spiral-ccw 22s linear infinite;
+}
+
+.spiral-ring--3 {
+  animation: spiral-cw 18s linear infinite;
+}
+
+.spiral-ring--4 {
+  animation: spiral-ccw 14s linear infinite;
+}
+
+@keyframes spiral-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spiral-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.spiral-text {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  letter-spacing: 0.08em;
+}
+
+/* Barra horizontal azul com contorno verde neon conectando a base */
+.hero-accent-bar {
+  width: 100%;
+  height: 28px;
+  background-color: var(--cor-azul);
+  border: var(--borda-neon);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--espaco-sm);
+  color: var(--cor-branco);
+  font-size: var(--texto-xs);
+  letter-spacing: 0.08em;
+}
+
+/* Célula central: Card azul SOBRE NÓS + 3 estrelas laranja */
+.hero-about-cell {
+  padding: var(--espaco-lg) var(--espaco-md);
+  border-bottom: var(--borda-tracejada);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-blue-card {
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  border: var(--borda-neon);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.about-blue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  padding: var(--espaco-md) var(--espaco-md);
+  border-bottom: var(--borda-neon);
+}
+
+.about-blue-title {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: var(--peso-titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.star-icon {
+  width: 28px;
+  height: 28px;
+  transition: transform var(--transicao-rapida);
+}
+
+.about-blue-card:hover .star-icon:nth-child(1) {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.about-blue-card:hover .star-icon:nth-child(2) {
+  transform: translateY(-3px) scale(1.12);
+}
+
+.about-blue-card:hover .star-icon:nth-child(3) {
+  transform: rotate(12deg) scale(1.08);
+}
+
+.about-blue-body {
+  padding: var(--espaco-lg) var(--espaco-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  flex: 1;
+}
+
+.about-blue-body p {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.25vw, 1.22rem);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.about-blue-note {
+  font-size: var(--texto-sm) !important;
+  opacity: 0.92;
+  border-top: 1px dashed rgba(255, 255, 255, 0.45);
+  padding-top: var(--espaco-sm);
+}
+
+.about-blue-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  background-color: var(--cor-branco);
+  color: var(--cor-azul);
+  border: 1.5px solid var(--cor-verde-neon);
+  font-size: var(--texto-sm);
+  letter-spacing: 0.04em;
+  transition: transform var(--transicao-rapida), background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.about-blue-cta:hover {
+  background-color: var(--cor-verde-neon);
+  color: var(--cor-preto);
+  transform: translate(-2px, -2px);
+}
+
+/* Célula direita: ALBUM DA SEMANA */
+.hero-album-cell {
+  padding: var(--espaco-lg) var(--espaco-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-md);
+}
+
+.album-badge {
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  font-family: var(--fonte-display);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.7rem;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.album-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-sm);
+  max-width: 265px;
+  width: 100%;
+  transition: transform var(--transicao-media);
+}
+
+.album-card-link:hover {
+  transform: translateY(-4px) rotate(-0.8deg);
+}
+
+.album-frame {
+  background-color: var(--cor-branco);
+  padding: 1rem;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.album-frame img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.album-caption {
+  color: var(--cor-carmesim);
+  font-family: var(--fonte-display);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.album-caption strong {
+  display: block;
+  font-weight: 500;
+}
+
+.album-caption span {
+  display: block;
+  opacity: 0.9;
+}
+
+/* Faixa inferior do hero: grid tracejado + bloco azul horário de Brasília & data */
+.hero-status-bar {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+  border-top: var(--borda-tracejada);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.hero-status-left {
+  padding: 0.85rem var(--espaco-md);
+  font-size: var(--texto-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  border-bottom: var(--borda-tracejada);
+}
+
+.status-pill-tag {
+  background-color: var(--cor-papel-tag);
+  border: 1px dashed var(--cor-tinta);
+  padding: 0.15rem 0.55rem;
+  font-size: var(--texto-xs);
+  white-space: nowrap;
+}
+
+.clock-box {
+  background-color: var(--cor-azul);
+  color: var(--cor-preto);
+  border-top: var(--borda-neon);
+  border-left: var(--borda-neon);
+  padding: 0.9rem var(--espaco-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+  font-family: var(--fonte-display);
+  font-size: 0.95rem;
+}
+
+.clock-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.clock-group--right {
+  text-align: right;
+}
+
+.clock-label {
+  font-size: var(--texto-xs);
+  text-transform: lowercase;
+  opacity: 0.85;
+}
+
+.clock-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cor-branco);
+  letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   5. SEÇÃO DE POSTS NA HOME — BUSCA, FILTROS E CARDS EDITORIAIS
+   -------------------------------------------------------------------------- */
+.posts-section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+  padding: var(--espaco-xl) var(--espaco-md) var(--espaco-2xl);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  margin-bottom: var(--espaco-lg);
+  padding-bottom: var(--espaco-md);
+  border-bottom: var(--borda-tracejada);
+}
+
+.section-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--cor-papel-tag);
+  color: var(--cor-preto);
+  padding: 0.25rem 0.7rem;
+  font-size: var(--texto-sm);
+  border: 1px dashed var(--cor-tinta);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-titulo);
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  margin: 0;
+  max-width: 66ch;
+  color: #1f1d18;
+  font-size: var(--texto-base);
+}
+
+/* Barra de busca e filtros por categoria */
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  margin-bottom: var(--espaco-lg);
+  padding: var(--espaco-md);
+  background-color: rgba(255, 255, 255, 0.45);
+  border: var(--borda-tracejada);
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+}
+
+.search-label {
+  font-size: var(--texto-sm);
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 2.75rem 0.75rem 0.95rem;
+  background-color: var(--cor-branco);
+  border: var(--borda-solida);
+  border-radius: var(--raio-zero);
+  transition: border-color var(--transicao-rapida), box-shadow var(--transicao-rapida);
+}
+
+.search-input:focus {
+  border-color: var(--cor-azul);
+  box-shadow: 4px 4px 0 var(--cor-azul);
+  outline: none;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 0.5rem;
+  background: var(--cor-papel-tag);
+  border: 1px solid var(--cor-preto);
+  padding: 0.2rem 0.5rem;
+  font-size: var(--texto-xs);
+  display: none;
+}
+
+.search-clear-btn.is-visible {
+  display: inline-flex;
+}
+
+.filters-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-btn {
+  padding: 0.45rem 0.9rem;
+  background-color: var(--cor-papel-tag);
+  color: var(--cor-preto);
+  border: 1.5px solid var(--cor-preto);
+  border-radius: var(--raio-pill);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-menu);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.filter-btn:hover {
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  transform: translateY(-1px);
+}
+
+.filter-btn.is-active {
+  background-color: var(--btn-accent, var(--tema-principal));
+  color: var(--btn-accent-text, var(--tema-sobre-principal));
+  border-color: var(--cor-preto);
+  box-shadow: 3px 3px 0 var(--cor-preto);
+}
+
+.results-meta {
+  margin: 0 0 var(--espaco-md);
+  font-size: var(--texto-sm);
+  color: #2c2821;
+}
+
+/* Grid de cards de posts */
+.posts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-branco);
+  border: var(--borda-solida);
+  box-shadow: 6px 6px 0 var(--cor-preto);
+  overflow: hidden;
+  transition: transform var(--transicao-media), box-shadow var(--transicao-media);
+}
+
+.post-card:hover {
+  transform: translate(-3px, -4px);
+  box-shadow: 10px 10px 0 var(--card-accent, var(--tema-principal));
+}
+
+/* Faixa superior do card com a assinatura cromática da respectiva página do .ai */
+.post-card-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-xs);
+  padding: 0.45rem 0.85rem;
+  border-bottom: var(--borda-solida);
+  background-color: var(--card-accent, var(--cor-papel-tag));
+  color: var(--card-accent-text, var(--cor-preto));
+  font-size: var(--texto-xs);
+}
+
+.post-card-tag {
+  background-color: var(--cor-papel-tag);
+  color: var(--cor-preto);
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--cor-preto);
+  font-size: var(--texto-xs);
+}
+
+.post-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--card-accent, #1a1a1a);
+  border-bottom: var(--borda-solida);
+}
+
+.post-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.post-card:hover .post-card-media img {
+  transform: scale(1.04);
+}
+
+.post-card-body {
+  padding: var(--espaco-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  flex: 1;
+}
+
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: var(--texto-xs);
+  color: #4f4a3f;
+}
+
+.post-card-title {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: 1.25rem;
+  font-weight: var(--peso-titulo);
+  line-height: 1.3;
+}
+
+.post-card-title a:hover {
+  color: var(--tema-texto-destaque);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.post-card-excerpt {
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: #1f1d18;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.post-card-footer {
+  padding-top: var(--espaco-xs);
+  border-top: 1px dashed rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  background-color: var(--card-accent, var(--cor-preto));
+  color: var(--card-accent-text, var(--cor-branco));
+  border: 1.5px solid var(--cor-preto);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-menu);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.btn-read-more:hover {
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  transform: translateX(3px);
+}
+
+/* Estado vazio de busca */
+.empty-state {
+  text-align: center;
+  padding: var(--espaco-xl) var(--espaco-md);
+  border: var(--borda-tracejada-grossa);
+  background-color: var(--cor-papel-tag);
+}
+
+.empty-state h3 {
+  margin: 0 0 var(--espaco-xs);
+  font-size: var(--texto-lg);
+}
+
+.empty-state p {
+  margin: 0 auto var(--espaco-md);
+  max-width: 52ch;
+}
+
+/* --------------------------------------------------------------------------
+   6. PÁGINA DE POST INDIVIDUAL (post.html)
+   Cada post carrega o seu "palco editorial" fiel à página do blog ada.ai!
+   -------------------------------------------------------------------------- */
+.post-breadcrumb-bar {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.75rem var(--espaco-md);
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+  border-bottom: 2px solid var(--tema-principal);
+  background-color: var(--tema-superficie-suave);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-menu);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border: 1.5px solid var(--cor-preto);
+  font-weight: var(--peso-menu);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.back-link:hover {
+  background-color: var(--cor-branco);
+  color: var(--tema-texto-destaque);
+  border-color: var(--tema-principal);
+  transform: translateX(-2px);
+}
+
+.linguagem-tag {
+  display: inline-block;
+  background-color: var(--cor-papel-tag);
+  color: var(--cor-preto);
+  border: 1.5px solid var(--tema-principal);
+  padding: 0.3rem 0.8rem;
+  font-family: var(--fonte-display);
+  font-weight: var(--peso-menu);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+/* Container do palco visual de cada linguagem */
+.artboard-stage {
+  position: relative;
+  border-bottom: var(--borda-tracejada);
+}
+
+/* --- TEMA 1: LINGUAGEM PUBLICITÁRIA (Página 2 — Thali & Gabi / @twolostkids) --- */
+.stage-publicitaria {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+}
+
+.pub-left {
+  background-color: var(--cor-publicitaria-verde);
+  color: var(--cor-preto);
+  padding: var(--espaco-lg) var(--espaco-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+}
+
+.pub-pill-bar {
+  height: 36px;
+  border-radius: var(--raio-pill);
+  background-color: var(--cor-preto);
+}
+
+.pub-pill-bar--outline {
+  background-color: transparent;
+  border: 1.5px solid var(--cor-preto);
+}
+
+.pub-title-pill {
+  border: 1.5px solid var(--cor-preto);
+  border-radius: var(--raio-pill);
+  padding: 0.75rem 1.4rem;
+  text-align: center;
+}
+
+.pub-title-pill h1 {
+  margin: 0;
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-titulo);
+}
+
+.pub-handle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-sm);
+}
+
+.pub-handle-pill {
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  border-radius: var(--raio-pill);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+}
+
+.pub-bio-box {
+  border: 1.5px solid var(--cor-preto);
+  border-radius: var(--raio-card-brutal);
+  padding: var(--espaco-md);
+  font-size: var(--texto-sm);
+  line-height: 1.6;
+}
+
+.pub-middle {
+  background-color: var(--cor-branco);
+  color: var(--cor-preto);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pub-middle-copy {
+  padding: var(--espaco-lg) var(--espaco-md);
+  font-size: var(--texto-sm);
+  line-height: 1.65;
+}
+
+.pub-middle-copy p {
+  margin: 0 0 var(--espaco-sm);
+}
+
+.pub-middle-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.pub-ig-shot {
+  width: 100%;
+  object-fit: cover;
+  border-top: 1px solid #e5e5e5;
+}
+
+.pub-right {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-preto);
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.pub-campaign-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-preto);
+}
+
+.pub-campaign-caption {
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  padding: 0.45rem 0.85rem;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+  text-align: right;
+  letter-spacing: 0.05em;
+}
+
+.pub-campaign-figure img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* --- TEMA 2: LINGUAGEM FOTOGRAFIA (Páginas 3, 4 e 5 — GAWX) --- */
+.stage-fotografia {
+  background-color: var(--cor-fotografia-fundo);
+  color: var(--cor-branco);
+  padding: var(--espaco-lg) var(--espaco-md) var(--espaco-xl);
+}
+
+.foto-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xl);
+}
+
+.foto-collage-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  align-items: center;
+}
+
+/* Arte das polaroids limpa, sem borda, outline ou sombra de contorno */
+.foto-collage-img {
+  width: min(100%, 920px);
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.foto-quote {
+  margin: 0;
+  max-width: 44ch;
+  align-self: flex-start;
+  font-size: var(--texto-base);
+  line-height: 1.6;
+  border-left: 3px solid var(--cor-branco);
+  padding-left: var(--espaco-md);
+}
+
+.foto-curta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+  align-items: center;
+  padding-top: var(--espaco-lg);
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+.polaroid-card {
+  background-color: var(--cor-branco);
+  color: var(--cor-preto);
+  padding: 1rem 1rem 1.8rem;
+  max-width: 390px;
+  margin: 0 auto;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  transition: transform var(--transicao-media);
+}
+
+.polaroid-card img {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.polaroid-card:hover {
+  transform: rotate(-1.2deg) scale(1.015);
+}
+
+.polaroid-card figcaption {
+  font-family: var(--fonte-manuscrita);
+  font-size: 1.45rem;
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--cor-preto);
+}
+
+.foto-videos-block {
+  padding-top: var(--espaco-lg);
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+.foto-videos-title {
+  text-align: center;
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-titulo);
+  margin: 0 0 var(--espaco-lg);
+  letter-spacing: 0.04em;
+}
+
+.foto-videos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-md);
+}
+
+.video-rec-card {
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: transform var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.video-rec-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-verde-neon);
+}
+
+.video-rec-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.video-rec-info {
+  padding: 0.75rem;
+}
+
+.video-rec-info h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.video-rec-info span {
+  font-size: var(--texto-xs);
+  color: #b5b5b5;
+}
+
+/* --- TEMA 3: LINGUAGEM FICÇÃO (Página 6 — Fromkieran / Posters Alternativos) --- */
+.stage-ficcao {
+  background-color: var(--cor-ficcao-vinho);
+  color: var(--cor-branco);
+}
+
+.ficcao-grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+}
+
+.ficcao-top-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: var(--borda-tracejada);
+}
+
+.ficcao-artist-cell {
+  padding: var(--espaco-sm) var(--espaco-md);
+  border-bottom: var(--borda-tracejada);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ficcao-artist-name {
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+}
+
+.ficcao-title-cell {
+  padding: var(--espaco-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ficcao-title-cell h1 {
+  margin: 0;
+  font-size: var(--texto-xl);
+  letter-spacing: 0.2em;
+  text-align: center;
+  font-weight: var(--peso-titulo);
+}
+
+.ficcao-body-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.ficcao-sidebar {
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  padding: var(--espaco-lg) var(--espaco-md);
+  font-size: var(--texto-sm);
+  line-height: 1.7;
+  border-bottom: var(--borda-tracejada);
+}
+
+.ficcao-posters-area {
+  padding: var(--espaco-lg) var(--espaco-md);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+}
+
+.poster-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+}
+
+.poster-figure img {
+  width: 100%;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+  transition: transform var(--transicao-media);
+}
+
+.poster-figure:hover img {
+  transform: translateY(-4px);
+}
+
+.poster-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  color: var(--cor-ficcao-laranja);
+  font-size: var(--texto-sm);
+  padding-top: var(--espaco-xs);
+  border-top: var(--borda-tracejada);
+}
+
+.poster-meta-right {
+  text-align: right;
+}
+
+/* --- TEMA 4: LINGUAGEM DOCUMENTAL (Páginas 7 e 8 — Abstract: Ian Spalter) --- */
+.stage-documental {
+  background-color: var(--cor-documental-fundo);
+  color: var(--cor-preto);
+  padding: var(--espaco-lg) var(--espaco-md) var(--espaco-xl);
+}
+
+.doc-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xl);
+}
+
+.doc-header h1 {
+  margin: var(--espaco-md) 0 0.25rem;
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+  font-weight: var(--peso-titulo);
+  letter-spacing: 0.1em;
+  line-height: 1.15;
+  /* Efeito vazado inspirado no Bitcount Line Circle da Página 7 */
+  color: var(--cor-branco);
+  -webkit-text-stroke: 1.5px var(--cor-preto);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.doc-subtitle {
+  margin: 0;
+  font-size: var(--texto-lg);
+  letter-spacing: 0.14em;
+  color: var(--cor-preto);
+}
+
+.doc-ascii-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-md);
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.doc-ascii-card {
+  background-color: var(--cor-documental-card);
+  padding: var(--espaco-xs);
+  margin: 0;
+  transition: transform var(--transicao-rapida);
+}
+
+.doc-ascii-card:hover {
+  transform: translateY(-4px);
+}
+
+.doc-ascii-card img {
+  width: 100%;
+  height: auto;
+}
+
+.doc-evolution-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+  align-items: center;
+  padding-top: var(--espaco-lg);
+  border-top: var(--borda-tracejada);
+}
+
+.doc-evolution-copy {
+  font-size: var(--texto-base);
+  line-height: 1.7;
+}
+
+.doc-dashed-frame {
+  border: var(--borda-tracejada-grossa);
+  padding: var(--espaco-md);
+  max-width: 440px;
+  margin: 0 auto;
+  background-color: var(--cor-branco);
+}
+
+/* --- TEMA 5: LINGUAGEM POÉTICA (Página 9 — Frank Ocean / Blonde) --- */
+.stage-poetica {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+}
+
+.poetica-left {
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  padding: var(--espaco-lg) var(--espaco-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espaco-lg);
+}
+
+.poetica-display-title {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: clamp(2.1rem, 5.5vw, 4.5rem);
+  color: var(--cor-preto);
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  position: relative;
+  z-index: 3;
+}
+
+.poetica-excerpt {
+  font-size: var(--texto-sm);
+  line-height: 1.65;
+  max-width: 48ch;
+}
+
+.poetica-excerpt p {
+  margin: 0 0 var(--espaco-sm);
+}
+
+.poetica-right {
+  background-color: transparent;
+  padding: var(--espaco-lg) var(--espaco-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poetica-right img {
+  max-width: 440px;
+  width: 100%;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* --- TEMA 6: LINGUAGEM SONORA / ÁLBUM DA SEMANA (Página 1 — Night Tapes) --- */
+.stage-sonora {
+  background-color: var(--cor-papel);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+  padding: var(--espaco-lg) var(--espaco-md) var(--espaco-xl);
+}
+
+.sonora-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+  align-items: center;
+}
+
+.sonora-cover-box {
+  background-color: var(--cor-branco);
+  padding: 1.25rem;
+  border: var(--borda-solida);
+  box-shadow: 8px 8px 0 var(--tema-principal);
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+.sonora-info h1 {
+  margin: var(--espaco-sm) 0;
+  font-size: var(--texto-xl);
+  color: var(--tema-principal);
+  line-height: 1.2;
+}
+
+.sonora-info .album-badge {
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+}
+
+.sonora-highlight {
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border: 2px solid var(--cor-preto);
+  padding: var(--espaco-md);
+  margin-top: var(--espaco-md);
+}
+
+/* --- CORPO EDITORIAL DO ARTIGO (abaixo do palco visual em post.html) --- */
+.article-body-wrapper {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: 2px dashed var(--tema-principal);
+  border-right: 2px dashed var(--tema-principal);
+  padding: var(--espaco-xl) var(--espaco-md) var(--espaco-2xl);
+}
+
+.article-container {
+  max-width: 78ch;
+  margin: 0 auto;
+}
+
+.article-container .section-title {
+  color: var(--tema-texto-destaque);
+  margin-bottom: var(--espaco-md);
+}
+
+.article-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  padding-bottom: var(--espaco-md);
+  margin-bottom: var(--espaco-lg);
+  border-bottom: 2px dashed var(--tema-principal);
+  font-size: var(--texto-sm);
+  color: #2b2720;
+}
+
+.article-category-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border: 1.5px solid var(--cor-preto);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+}
+
+.article-lead {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-menu);
+  line-height: 1.65;
+  margin: 0 0 var(--espaco-lg);
+  padding: var(--espaco-md);
+  background-color: var(--tema-superficie-suave);
+  border-left: 5px solid var(--tema-principal);
+}
+
+.article-prose p {
+  margin: 0 0 1.4rem;
+  font-size: 1.07rem;
+  font-weight: var(--peso-corpo);
+  line-height: 1.75;
+}
+
+.article-prose a {
+  color: var(--tema-texto-destaque);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-note-box {
+  margin: var(--espaco-lg) 0;
+  padding: var(--espaco-md);
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border: 2px solid var(--tema-borda-destaque);
+  box-shadow: 6px 6px 0 var(--cor-preto);
+}
+
+.article-note-box strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: var(--peso-titulo);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Navegação anterior / próximo post */
+.post-pagination {
+  margin-top: var(--espaco-xl);
+  padding-top: var(--espaco-lg);
+  border-top: 2px dashed var(--tema-principal);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-md);
+}
+
+.pagination-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--espaco-md);
+  background-color: var(--cor-branco);
+  border: 2px solid var(--tema-principal);
+  box-shadow: 4px 4px 0 var(--cor-preto);
+  transition: transform var(--transicao-rapida), box-shadow var(--transicao-rapida), background-color var(--transicao-rapida);
+}
+
+.pagination-card:hover {
+  transform: translate(-2px, -2px);
+  background-color: var(--tema-superficie-suave);
+  box-shadow: 7px 7px 0 var(--tema-principal);
+}
+
+.pagination-label {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-titulo);
+  color: var(--tema-texto-destaque);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   6B. COMPONENTES ESPECÍFICOS DAS 5 LINGUAGENS E ESPAÇO PESSOAL (ÁLBUM)
+   -------------------------------------------------------------------------- */
+
+/* 3.1 Publicitária — Bolhas PRETAS sutis (#000000 do .AI) + retângulos de composição */
+.bubbles-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.soap-bubble {
+  position: absolute;
+  bottom: -140px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0.12) 55%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  animation-name: bubble-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Retângulos pretos (#000000) como elementos gráficos de composição na Publicitária */
+.pub-divider-strip {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.75rem var(--espaco-md);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+}
+
+.pub-divider-bar {
+  height: 10px;
+  flex: 1;
+  background-color: var(--cor-preto);
+}
+
+.pub-divider-chip {
+  height: 10px;
+  width: 38px;
+  background-color: var(--cor-preto);
+  flex-shrink: 0;
+}
+
+.pub-divider-tag {
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  padding: 0.22rem 0.65rem;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body.tema-publicitaria .article-container {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--cor-preto);
+  border: 2px solid var(--cor-preto);
+  border-radius: var(--raio-zero);
+  box-shadow: 12px 12px 0 var(--cor-preto);
+  padding: var(--espaco-xl) var(--espaco-lg);
+}
+
+/* Detalhes retangulares pretos nos cantos do artigo (reduzidos no mobile) */
+body.tema-publicitaria .article-container::before,
+body.tema-publicitaria .article-container::after {
+  content: "";
+  position: absolute;
+  background-color: var(--cor-preto);
+  pointer-events: none;
+}
+
+body.tema-publicitaria .article-container::before {
+  top: -10px;
+  left: -10px;
+  width: 44px;
+  height: 14px;
+}
+
+body.tema-publicitaria .article-container::after {
+  bottom: 16px;
+  right: -12px;
+  width: 14px;
+  height: 52px;
+}
+
+/* Bloco retangular preto atrás do título principal com texto claro de alto contraste */
+body.tema-publicitaria .article-container .section-title {
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  padding: 0.7rem 1rem;
+  display: inline-block;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 767px) {
+  body.tema-publicitaria .article-container {
+    box-shadow: 6px 6px 0 var(--cor-preto);
+    padding: var(--espaco-lg) var(--espaco-md);
+  }
+
+  body.tema-publicitaria .article-container::before {
+    width: 28px;
+    height: 8px;
+    top: -6px;
+    left: -6px;
+  }
+
+  body.tema-publicitaria .article-container::after {
+    width: 8px;
+    height: 30px;
+    right: -6px;
+  }
+}
+
+@keyframes bubble-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -55vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, -125vh, 0);
+  }
+}
+
+/* 3.2 Fotográfica — Polaroid vermelha guiada pelo scroll (queda e rotação) */
+.polaroid-drop-zone {
+  position: relative;
+  padding-top: var(--espaco-xl);
+}
+
+.polaroid-scroll-card {
+  transform: translate3d(0, var(--drop-y, 0px), 0) rotate(var(--drop-rot, -5deg));
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+
+.foto-story-box h2 {
+  margin: 0 0 var(--espaco-sm);
+  font-size: var(--texto-lg);
+  color: var(--cor-branco);
+}
+
+.foto-story-box p {
+  margin: 0 0 var(--espaco-sm);
+  color: #EAEAEA;
+  line-height: 1.7;
+}
+
+.video-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #050505;
+  overflow: hidden;
+}
+
+.video-embed-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-thumb-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video-thumb-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transicao-media), opacity var(--transicao-rapida);
+}
+
+.video-thumb-link:hover img {
+  transform: scale(1.04);
+  opacity: 0.85;
+}
+
+.video-play-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.45rem 0.85rem;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-titulo);
+  white-space: nowrap;
+}
+
+.video-rec-desc {
+  margin: 0.35rem 0 0.5rem;
+  font-size: var(--texto-xs);
+  color: #D9D9D9;
+  line-height: 1.5;
+}
+
+.video-channel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: var(--espaco-md);
+  padding: 0.55rem 1rem;
+  background-color: #FFFFFF;
+  color: #000000;
+  border: 1.5px solid #FFFFFF;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-menu);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.video-channel-link:hover {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+/* 3.4 Poética — Capa clicável do Blonde (Frank Ocean) limpa sobre o fundo azul */
+.blond-spotify-link {
+  position: relative;
+  display: inline-block;
+  max-width: 440px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  transition: transform var(--transicao-media);
+}
+
+.blond-spotify-link img {
+  width: 100%;
+  display: block;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  transition: transform var(--transicao-media), opacity var(--transicao-rapida);
+}
+
+.blond-spotify-link:hover {
+  transform: translateY(-5px) scale(1.018);
+}
+
+/* Seção editorial sobre a faixa "Nights" (sem letras ou traduções) */
+.nights-analysis-box {
+  margin-top: var(--espaco-xl);
+  padding: var(--espaco-lg);
+  background-color: rgba(0, 0, 0, 0.24);
+  color: #FFFFFF;
+  border: 2px solid var(--cor-verde-neon);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+}
+
+.nights-analysis-box h3 {
+  margin: 0;
+  font-size: var(--texto-lg);
+  color: var(--cor-verde-neon);
+}
+
+.nights-analysis-box p {
+  margin: 0;
+  color: #FFFFFF;
+  line-height: 1.72;
+}
+
+.btn-ver-letra {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: var(--espaco-xs);
+  padding: 0.65rem 1.25rem;
+  background-color: var(--cor-verde-neon);
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 #000000;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-subtitulo);
+  font-size: var(--texto-sm);
+  transition: transform var(--transicao-rapida), background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.btn-ver-letra:hover {
+  background-color: #FFFFFF;
+  color: #000000;
+  transform: translate(-2px, -2px);
+}
+
+.blond-spotify-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  padding: 0.45rem 0.95rem;
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 1.5px solid var(--cor-verde-neon);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.blond-spotify-link:hover .blond-spotify-badge {
+  background-color: var(--cor-verde-neon);
+  color: #000000;
+}
+
+/* 3.5 Ficção — Contato do artista fromkieran + seção "Meu Letterboxd" */
+.ficcao-artist-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  background-color: #000000;
+  color: var(--cor-ficcao-laranja);
+  border: 1.5px solid var(--cor-ficcao-laranja);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.ficcao-artist-link:hover {
+  background-color: var(--cor-ficcao-laranja);
+  color: #000000;
+}
+
+.letterboxd-box {
+  margin-top: var(--espaco-xl);
+  padding: var(--espaco-lg);
+  background-color: #000000;
+  color: #FFF3EC;
+  border: 2px solid var(--cor-ficcao-laranja);
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+}
+
+.letterboxd-box h3 {
+  margin: 0;
+  font-size: var(--texto-lg);
+  color: var(--cor-ficcao-laranja);
+}
+
+.letterboxd-box p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.btn-letterboxd {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: var(--espaco-xs);
+  padding: 0.65rem 1.2rem;
+  background-color: var(--cor-ficcao-laranja);
+  color: #000000;
+  border: 2px solid var(--cor-ficcao-laranja);
+  font-family: var(--fonte-display);
+  font-weight: var(--peso-titulo);
+  font-size: var(--texto-sm);
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.btn-letterboxd:hover {
+  background-color: #FFF3EC;
+  color: #6B1010;
+  transform: translate(-2px, -2px);
+}
+
+/* 4. Espaço pessoal na Home: Álbum da Semana + Formulário de Recomendação */
+.album-personal-section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+  border-bottom: var(--borda-tracejada);
+  padding: var(--espaco-xl) var(--espaco-md);
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.album-personal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-xl);
+  align-items: start;
+}
+
+.album-showcase-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  background-color: var(--cor-branco);
+  border: var(--borda-solida);
+  box-shadow: 7px 7px 0 var(--cor-azul);
+  padding: var(--espaco-lg);
+}
+
+.album-showcase-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+  align-items: flex-start;
+}
+
+.album-showcase-cover {
+  width: min(100%, 240px);
+  border: 1.5px solid var(--cor-preto);
+  box-shadow: 5px 5px 0 var(--cor-preto);
+}
+
+.album-showcase-meta h3 {
+  margin: var(--espaco-xs) 0 0.25rem;
+  font-size: var(--texto-lg);
+  color: var(--cor-carmesim);
+}
+
+.album-showcase-artist {
+  margin: 0 0 var(--espaco-sm);
+  font-weight: var(--peso-menu);
+}
+
+.btn-listen-spotify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  border: var(--borda-neon);
+  box-shadow: 4px 4px 0 var(--cor-preto);
+  font-family: var(--fonte-display);
+  font-weight: var(--peso-titulo);
+  font-size: var(--texto-sm);
+  transition: transform var(--transicao-rapida), background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.btn-listen-spotify:hover {
+  background-color: var(--cor-verde-neon);
+  color: var(--cor-preto);
+  border-color: var(--cor-preto);
+  transform: translate(-2px, -2px);
+}
+
+.album-rec-form-card {
+  background-color: var(--cor-branco);
+  border: var(--borda-solida);
+  box-shadow: 7px 7px 0 var(--cor-preto);
+  padding: var(--espaco-lg);
+}
+
+.album-rec-form-card h3 {
+  margin: 0 0 var(--espaco-xs);
+  font-size: var(--texto-lg);
+}
+
+.album-rec-form-card > p {
+  margin: 0 0 var(--espaco-md);
+  font-size: var(--texto-sm);
+}
+
+.album-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-sm);
+}
+
+/* --------------------------------------------------------------------------
+   6C. SEÇÕES CONTÍNUAS SCROLLÁVEIS DAS 5 LINGUAGENS (FLUXO ÚNICO EM index.html)
+   Aplica o fundo e os tokens (--bg, --texto, --destaque) de cada artboard
+   diretamente em cada seção de largura total, sem separar em abas.
+   -------------------------------------------------------------------------- */
+.lang-section {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--texto);
+  border-top: var(--borda-tracejada);
+  overflow: hidden;
+}
+
+.lang-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+.lang-section .bubbles-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.lang-section .article-body-wrapper,
+.lang-section .article-header-meta {
+  border-color: var(--borda-pagina);
+}
+
+.lang-section.tema-publicitaria {
+  --bg: var(--cor-publicitaria);
+  --texto: #000000;
+  --destaque: #000000;
+  --borda-pagina: #000000;
+  --tema-principal: #000000;
+  --tema-sobre-principal: #FFFFFF;
+  --tema-texto-destaque: #000000;
+  --tema-borda-destaque: #000000;
+  --tema-superficie-suave: rgba(255, 255, 255, 0.92);
+}
+
+.lang-section.tema-publicitaria .article-container {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--cor-preto);
+  border: 2px solid var(--cor-preto);
+  border-radius: var(--raio-zero);
+  box-shadow: 12px 12px 0 var(--cor-preto);
+  padding: var(--espaco-xl) var(--espaco-lg);
+}
+
+.lang-section.tema-publicitaria .article-container::before,
+.lang-section.tema-publicitaria .article-container::after {
+  content: "";
+  position: absolute;
+  background-color: var(--cor-preto);
+  pointer-events: none;
+}
+
+.lang-section.tema-publicitaria .article-container::before {
+  top: -10px;
+  left: -10px;
+  width: 44px;
+  height: 14px;
+}
+
+.lang-section.tema-publicitaria .article-container::after {
+  bottom: 16px;
+  right: -12px;
+  width: 14px;
+  height: 52px;
+}
+
+.lang-section.tema-publicitaria .article-container .section-title {
+  background-color: var(--cor-preto);
+  color: var(--cor-branco);
+  padding: 0.7rem 1rem;
+  display: inline-block;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.lang-section.tema-fotografia {
+  --bg: var(--cor-fotografia);
+  --texto: #FFFFFF;
+  --destaque: #FFFFFF;
+  --borda-pagina: rgba(255, 255, 255, 0.32);
+  --tema-principal: #FFFFFF;
+  --tema-sobre-principal: #000000;
+  --tema-texto-destaque: #FFFFFF;
+  --tema-borda-destaque: #FFFFFF;
+  --tema-superficie-suave: #141414;
+}
+
+.lang-section.tema-fotografia .article-header-meta,
+.lang-section.tema-fotografia .article-prose p {
+  color: #F2F2F2;
+}
+
+.lang-section.tema-fotografia .article-lead,
+.lang-section.tema-fotografia .article-note-box {
+  background-color: #141414;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.lang-section.tema-documental {
+  --bg: var(--cor-documental-fundo);
+  --texto: #111111;
+  --destaque: var(--cor-documental);
+  --borda-pagina: #111111;
+  --tema-principal: var(--cor-documental);
+  --tema-sobre-principal: #FFFFFF;
+  --tema-texto-destaque: var(--cor-documental);
+  --tema-borda-destaque: var(--cor-documental);
+  --tema-superficie-suave: #F2F4F7;
+}
+
+.lang-section.tema-poetica {
+  --bg: var(--cor-poetica);
+  --texto: #FFFFFF;
+  --destaque: #00FF00;
+  --borda-pagina: rgba(255, 255, 255, 0.45);
+  --tema-principal: #000000;
+  --tema-sobre-principal: #FFFFFF;
+  --tema-texto-destaque: #FFFFFF;
+  --tema-borda-destaque: #00FF00;
+  --tema-superficie-suave: rgba(0, 0, 0, 0.22);
+}
+
+.lang-section.tema-poetica .article-header-meta,
+.lang-section.tema-poetica .article-prose p {
+  color: #FFFFFF;
+}
+
+.lang-section.tema-poetica .article-lead {
+  background-color: rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
+  border-left-color: #00FF00;
+}
+
+.lang-section.tema-poetica .article-note-box {
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 2px solid #00FF00;
+}
+
+.lang-section.tema-ficcao {
+  --bg: var(--cor-ficcao);
+  --texto: #FFF3EC;
+  --destaque: var(--cor-ficcao-laranja);
+  --borda-pagina: #000000;
+  --tema-principal: var(--cor-ficcao-laranja);
+  --tema-sobre-principal: #000000;
+  --tema-texto-destaque: var(--cor-ficcao-laranja);
+  --tema-borda-destaque: var(--cor-ficcao-laranja);
+  --tema-superficie-suave: #140404;
+}
+
+.lang-section.tema-ficcao .article-header-meta {
+  color: #F7C7B2;
+}
+
+.lang-section.tema-ficcao .article-prose p {
+  color: #FFF3EC;
+}
+
+.lang-section.tema-ficcao .article-lead,
+.lang-section.tema-ficcao .article-note-box {
+  background-color: #000000;
+  color: #FFF3EC;
+  border-color: var(--cor-ficcao-laranja);
+}
+
+.lang-section.tema-ficcao .article-note-box strong {
+  color: var(--cor-ficcao-laranja);
+}
+
+/* Faixa ticker adageovb posicionada após a abertura minimalista no scroll contínuo */
+.scroll-ticker-band {
+  border-top: var(--borda-tracejada);
+  border-bottom: var(--borda-tracejada);
+}
+
+.lang-section.is-hidden-by-filter {
+  display: none;
+}
+
+/* Barra fixa de abas de linguagens (carrossel horizontal no mobile, linha completa no desktop) */
+.tabs-strip {
+  border-top: var(--borda-tracejada);
+  background-color: inherit;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tabs-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-strip-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.45rem var(--espaco-md);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: max-content;
+  min-width: 100%;
+}
+
+.lang-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--fonte-principal);
+  font-size: 0.86rem;
+  font-weight: var(--peso-menu);
+  white-space: nowrap;
+  border: 1.5px solid var(--borda-pagina);
+  background-color: transparent;
+  color: inherit;
+  transition: background-color var(--transicao-rapida), color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.lang-tab:hover {
+  transform: translateY(-1px);
+  background-color: var(--tab-color, var(--tema-principal));
+  color: var(--tab-text, var(--tema-sobre-principal));
+  border-color: var(--cor-preto);
+}
+
+.lang-tab[aria-current="page"] {
+  background-color: var(--tab-color, var(--tema-principal));
+  color: var(--tab-text, var(--tema-sobre-principal));
+  border-color: var(--tab-border, var(--cor-preto));
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.lang-tab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--tab-color, var(--cor-azul));
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+/* Navegação Anterior / Próxima no final de cada página de linguagem */
+.lang-nav-bar {
+  margin-top: var(--espaco-xl);
+  padding-top: var(--espaco-lg);
+  border-top: 2px dashed var(--borda-pagina);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--espaco-md);
+}
+
+.lang-nav-btn {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1.3rem;
+  min-width: min(100%, 240px);
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border: 2px solid var(--tema-borda-destaque);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
+  transition: transform var(--transicao-rapida), filter var(--transicao-rapida);
+}
+
+.lang-nav-btn:hover {
+  transform: translate(-2px, -2px);
+  filter: brightness(1.06);
+}
+
+.lang-nav-btn--next {
+  margin-left: auto;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.lang-nav-dir {
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+.lang-nav-name {
+  font-size: 1.08rem;
+  font-weight: var(--peso-subtitulo);
+}
+
+/* Bloco de Contatos no rodapé de todas as páginas */
+.footer-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--espaco-sm) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-menu);
+  padding: 0.25rem 0.45rem;
+  margin-left: -0.45rem;
+  border: 1px dashed transparent;
+  transition: color var(--transicao-rapida), border-color var(--transicao-rapida), background-color var(--transicao-rapida);
+}
+
+.footer-contact-link:hover {
+  color: var(--tema-texto-destaque);
+  border-color: currentColor;
+}
+
+.footer-contact-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. PÁGINA SOBRE (sobre.html) E CONTATO (contato.html) E 404 (404.html)
+   -------------------------------------------------------------------------- */
+.page-shell {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+  padding: var(--espaco-xl) var(--espaco-md) var(--espaco-2xl);
+}
+
+.page-hero-box {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-lg);
+  margin-bottom: var(--espaco-xl);
+  padding-bottom: var(--espaco-xl);
+  border-bottom: var(--borda-tracejada);
+}
+
+.page-hero-title {
+  margin: var(--espaco-sm) 0 var(--espaco-md);
+  font-size: var(--texto-xl);
+  line-height: 1.15;
+}
+
+.persona-card {
+  background-color: var(--cor-branco);
+  border: var(--borda-solida);
+  box-shadow: 7px 7px 0 var(--tema-principal);
+  padding: var(--espaco-lg);
+}
+
+.persona-card h2 {
+  margin-top: 0;
+  font-size: var(--texto-lg);
+}
+
+.persona-signature {
+  margin: var(--espaco-md) 0 0;
+  padding: var(--espaco-sm) var(--espaco-md);
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  border: var(--borda-neon);
+  font-weight: var(--peso-titulo);
+  font-size: var(--texto-md);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-md);
+  margin-top: var(--espaco-md);
+}
+
+.team-grid--single {
+  max-width: 620px;
+}
+
+.team-card {
+  background-color: var(--cor-branco);
+  border: var(--borda-solida);
+  padding: var(--espaco-lg);
+  box-shadow: 6px 6px 0 var(--cor-azul);
+  transition: transform var(--transicao-rapida);
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+}
+
+.team-role {
+  display: inline-block;
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  border: 1.5px solid var(--cor-verde-neon);
+  padding: 0.2rem 0.65rem;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+  margin-bottom: var(--espaco-sm);
+}
+
+.team-facts {
+  list-style: none;
+  padding: var(--espaco-sm) 0 0;
+  margin: var(--espaco-sm) 0 0;
+  border-top: var(--borda-tracejada);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.team-fact-pill {
+  background-color: var(--cor-papel-tag);
+  border: 1px dashed var(--cor-tinta);
+  padding: 0.25rem 0.65rem;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+}
+
+/* Formulário de Contato */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-xl);
+}
+
+.contact-form-card {
+  background-color: var(--cor-branco);
+  border: var(--borda-solida);
+  box-shadow: 8px 8px 0 var(--cor-preto);
+  padding: var(--espaco-lg) var(--espaco-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: var(--espaco-md);
+}
+
+.form-label {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-menu);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--cor-papel);
+  border: var(--borda-solida);
+  border-radius: var(--raio-zero);
+  transition: border-color var(--transicao-rapida), box-shadow var(--transicao-rapida);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--cor-azul);
+  box-shadow: 4px 4px 0 var(--cor-azul);
+  background-color: var(--cor-branco);
+}
+
+.form-control[aria-invalid="true"] {
+  border-color: var(--cor-erro);
+  box-shadow: 4px 4px 0 var(--cor-erro);
+}
+
+.form-error {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: var(--texto-xs);
+  color: var(--cor-erro);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  border: var(--borda-neon);
+  box-shadow: 5px 5px 0 var(--cor-preto);
+  font-family: var(--fonte-display);
+  font-size: var(--texto-base);
+  letter-spacing: 0.05em;
+  transition: transform var(--transicao-rapida), background-color var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.btn-primary:hover {
+  background-color: var(--cor-verde-neon);
+  color: var(--cor-preto);
+  border-color: var(--cor-preto);
+  transform: translate(-2px, -2px);
+}
+
+.form-feedback {
+  margin-top: var(--espaco-md);
+  padding: var(--espaco-md);
+  border: 2px solid var(--cor-preto);
+  display: none;
+}
+
+.form-feedback.is-success {
+  display: block;
+  background-color: var(--cor-publicitaria-verde);
+  color: var(--cor-preto);
+}
+
+.form-feedback.is-error {
+  display: block;
+  background-color: #fde8e8;
+  color: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+/* Página 404 */
+.not-found-box {
+  max-width: 720px;
+  margin: var(--espaco-xl) auto;
+  padding: var(--espaco-xl) var(--espaco-lg);
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+  border: var(--borda-neon);
+  box-shadow: 10px 10px 0 var(--cor-preto);
+  text-align: center;
+}
+
+.not-found-code {
+  margin: 0;
+  font-size: clamp(4rem, 12vw, 7.5rem);
+  line-height: 1;
+  color: var(--cor-verde-neon);
+  -webkit-text-stroke: 2px var(--cor-preto);
+}
+
+/* --------------------------------------------------------------------------
+   8. RODAPÉ GLOBAL
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: var(--borda-tracejada);
+  background-color: var(--cor-papel);
+}
+
+.footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  border-left: var(--borda-tracejada);
+  border-right: var(--borda-tracejada);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.footer-col {
+  padding: var(--espaco-lg) var(--espaco-md);
+  border-bottom: var(--borda-tracejada);
+}
+
+.footer-col:last-child {
+  border-bottom: none;
+}
+
+.footer-col h2 {
+  margin: 0 0 var(--espaco-xs);
+  font-size: 1.08rem;
+  font-weight: var(--peso-titulo);
+  color: var(--tema-texto-destaque);
+}
+
+.footer-col p {
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-menu);
+}
+
+.footer-links a:hover {
+  color: var(--tema-texto-destaque);
+  text-decoration: underline;
+}
+
+.footer-bottom-strip {
+  background-color: var(--tema-principal);
+  color: var(--tema-sobre-principal);
+  border-top: 2px solid var(--tema-borda-destaque);
+  padding: 0.75rem var(--espaco-md);
+  text-align: center;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-menu);
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   9. BREAKPOINT TABLET (>= 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    gap: 0.35rem;
+  }
+
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .foto-curta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .foto-videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ficcao-posters-area {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doc-ascii-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doc-evolution-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sonora-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .post-pagination {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1.25fr 0.9fr;
+    align-items: start;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .footer-col {
+    border-bottom: none;
+    border-right: var(--borda-tracejada);
+  }
+
+  .footer-col:last-child {
+    border-right: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. BREAKPOINT DESKTOP (>= 1080px)
+   Reproduz as proporções exatas do grid de 3 colunas da Página 1 (blog ada.ai)
+   e os layouts widescreen das páginas 2 a 9.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1080px) {
+  /* Grid de 3 colunas assimétrico fiel à Página 1 */
+  .hero-grid {
+    grid-template-columns: 1.28fr 1fr 0.85fr;
+  }
+
+  .hero-spiral-cell {
+    border-bottom: none;
+    border-right: var(--borda-tracejada);
+    padding: var(--espaco-xl) var(--espaco-lg) var(--espaco-lg);
+  }
+
+  .hero-about-cell {
+    border-bottom: none;
+    border-right: var(--borda-tracejada);
+    padding: var(--espaco-xl) var(--espaco-lg) var(--espaco-lg);
+  }
+
+  .hero-album-cell {
+    padding: var(--espaco-xl) var(--espaco-md);
+  }
+
+  .hero-status-bar {
+    grid-template-columns: 2.28fr 0.85fr;
+  }
+
+  .hero-status-left {
+    border-bottom: none;
+    border-right: var(--borda-tracejada);
+  }
+
+  .controls-bar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .search-box {
+    min-width: 320px;
+  }
+
+  .posts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Página 2 (Publicitária) — 3 colunas widescreen */
+  .stage-publicitaria {
+    grid-template-columns: 1.12fr 0.95fr 0.72fr;
+  }
+
+  /* Página 5 (GAWX vídeos) — 4 colunas lado a lado */
+  .foto-videos-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Página 6 (Ficção) — barra esquerda + 2 pôsteres */
+  .ficcao-top-bar {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .ficcao-artist-cell {
+    border-bottom: none;
+    border-right: var(--borda-tracejada);
+  }
+
+  .ficcao-body-grid {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .ficcao-sidebar {
+    border-bottom: none;
+    border-right: var(--borda-tracejada);
+  }
+
+  /* Página 9 (Poética) — 50/50 split com título cruzando a divisão */
+  .stage-poetica {
+    grid-template-columns: 0.92fr 1.08fr;
+    min-height: 660px;
+  }
+
+  .poetica-display-title {
+    width: 138%;
+  }
+
+  .page-hero-box {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+
+  .page-hero-box--solo {
+    grid-template-columns: 1fr;
+    max-width: 78ch;
+  }
+
+  .album-personal-grid {
+    grid-template-columns: 1fr 1.15fr;
+  }
+
+  .album-showcase-top {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .album-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .team-grid--single {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respeito à preferência de movimento reduzido (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .plural-ring-svg,
+  .plural-dial-svg,
+  .spiral-ring,
+  .soap-bubble,
+  .magic-design.is-entering {
+    animation: none !important;
+  }
+
+  .soap-bubble {
+    display: none;
+  }
+
+  .polaroid-scroll-card {
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

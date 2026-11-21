@@ -1,0 +1,46 @@
+{
+  "id": "frank-ocean-nights-blonde",
+  "nomeCurto": "Poética",
+  "titulo": "Linguagem poética em 'Blonde': estrutura, contraste e silêncio em Frank Ocean",
+  "subtitulo": "Como o arranjo bipartido de 'Nights' e o projeto gráfico minimalista da capa constroem sentido por sugestão.",
+  "categoria": "Linguagem poética",
+  "tema": "poetica",
+  "data": "09 nov 2026",
+  "dataISO": "2026-11-09",
+  "tempoLeitura": "4 min de leitura",
+  "autor": "adageovb",
+  "imagemCapa": "assets/img/frank-ocean-blond.jpg",
+  "altCapa": "Capa do álbum Blonde de Frank Ocean, com retrato de cabelo verde-limão cobrindo o rosto com a mão sobre fundo de azulejos e tipografia blond acima.",
+  "corCard": "#0068FF",
+  "corTextoCard": "#FFFFFF",
+  "resumo": "Na linguagem poética, a forma conduz a emoção antes da explicação literal. Analisamos a arquitetura de 'Nights' e o design gráfico da capa de Blonde (2016), de Frank Ocean.",
+  "sinteseTecnica": "Linguagem: Poética · Função: provocar interpretação sensível e memória afetiva pela forma · Suporte: fonograma digital/vinil e capa quadrada de álbum · Recursos-chave: quebra estrutural (beat switch), grid minimalista e contraste entre frieza gráfica e vulnerabilidade.",
+  "artboard": {
+    "tag": "Linguagem poética",
+    "tituloGrande": "FRANK OCEAN",
+    "imgCapaAlbum": "assets/img/frank-ocean-blond.jpg",
+    "altCapaAlbum": "Capa do álbum Blonde (2016) de Frank Ocean com código de barras e selo Parental Advisory.",
+    "spotifyTrackUrl": "https://open.spotify.com/intl-pt/track/7eqoqGkKwgOaWNNHx90uEZ?si=0c94c1d8ce584b5a",
+    "spotifyAriaLabel": "Ouvir Nights, de Frank Ocean, no Spotify",
+    "analiseNights": {
+      "titulo": "Sobre a faixa “Nights” (Frank Ocean)",
+      "paragrafos": [
+        "Dentro de Blonde (2016), “Nights” ocupa um ponto de inflexão estratégico: posicionada no eixo central do disco, ela funciona como dobradiça entre a metade mais solar e a metade mais introspectiva do álbum. Em termos de arquitetura sonora, o destaque da faixa é o beat switch — a mudança abrupta de andamento, textura e timbres exatamente na metade do percurso, dividindo a escuta em dois blocos contrastantes.",
+        "Esse corte estrutural provoca um deslocamento imediato em quem ouve: o ritmo inicialmente tenso e acelerado se desfaz em camadas sintéticas lentas e suspensas, alterando a percepção de tempo sem aviso prévio. Os temas centrais giram em torno do desgaste da rotina de trabalho, do deslocamento urbano constante, da passagem acelerada do tempo e das marcas afetivas deixadas por mudanças de fase na vida.",
+        "Na relação com a linguagem poética, “Nights” demonstra como sentido e emoção podem ser construídos por imagem mental, ritmo e atmosfera, sem depender de explicações literais. A alternância entre ruído e silêncio, velocidade e pausa, opera exatamente como o contraste cromático e o espaço negativo no design gráfico: é a forma que prepara o corpo para sentir a narrativa."
+      ],
+      "verLetraUrl": "https://open.spotify.com/intl-pt/track/7eqoqGkKwgOaWNNHx90uEZ?si=0c94c1d8ce584b5a"
+    },
+    "textoOriginal": [
+      "Tem músicas que a gente escuta e tem músicas que a gente decifra. “Nights”, de Frank Ocean, está no segundo grupo. Ela abre Blonde (2016) como uma conversa que começa no meio, e quanto mais eu escuto, mais percebo que o sentido dela mora menos no que é dito e mais em como tudo é arranjado.",
+      "Uma música em duas metades. O momento mais famoso de “Nights” é a virada. Perto do meio da faixa, a batida muda, o clima escurece e a música vira outra. Quem ouve pela primeira vez sente um solavanco, como se alguém tivesse trocado de cômodo sem avisar.",
+      "Isso não é só um truque de produção. A virada é o principal recurso de linguagem da canção. Pense em como uma lembrança funciona: você está falando de uma fase da vida e, de repente, uma imagem puxa outra, e o tom da conversa inteira muda. Frank faz a gente sentir isso no corpo antes de entender com a cabeça."
+    ]
+  },
+  "conteudo": [
+    "A linguagem poética se diferencia por deslocar a atenção do conteúdo literal para a própria estrutura da obra. No design e na música, sua função não é entregar uma instrução objetiva, mas criar camadas de sentido que ativam a sensibilidade e a memória de quem experimenta a peça. Em 'Blonde' (2016), de Frank Ocean, essa linguagem atravessa simultaneamente a construção sonora de 'Nights' e o projeto visual da capa, voltados a um público acostumado à escuta atenta e à cultura visual contemporânea.",
+    "Na estrutura musical de 'Nights', o recurso central é o beat switch — a virada brusca de andamento, timbre e densidade harmônica que ocorre exatamente na metade cronológica do álbum. A primeira metade opera em registro diurno e acelerado; a segunda mergulha em sintetizadores contidos e atmosfera noturna. Tecnicamente, essa ruptura funciona como um corte de montagem no cinema ou uma quebra abrupta de grid (malha estrutural) em um livro: a mudança formal traduz a passagem abrupta entre fases da memória.",
+    "A capa do álbum, fotografada por Wolfgang Tillmans e desenhada para o formato quadrado clássico do disco, reforça essa dualidade com economia exemplar. A fotografia central mostra Frank Ocean em luz natural difusa, cobrindo o rosto com a mão enfaixada, enquanto o cabelo verde cria o único ponto de saturação cromática. Ao redor da imagem, uma moldura ampla em cinza claro texturizado abriga a tipografia 'blond' (uma variação customizada de Futura em itálico pesado, sem a letra 'e' final), além do código de barras e do selo Parental Advisory alinhados na base.",
+    "Esse contraste entre o rigor quase clínico do enquadramento editorial e a vulnerabilidade íntima do retrato sintetiza o poder da linguagem poética no design. Ao evitar ornamentos excessivos e confiar na tensão entre silêncio visual, tipografia precisa e cor pontual, a peça permanece aberta a novas leituras a cada contato."
+  ]
+}

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plural — Blog de design por adageovb com 5 linguagens (Publicitária, Fotográfica, Documental, Poética e Ficção).">
+  <title>Plural</title>
+
+  <!-- Google Fonts: apenas Bitcount Prop Single (pesos 200, 300, 400 e 500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-landing">
+  <a class="skip-link" href="#apresentacao">Pular para o conteúdo principal</a>
+
+  <!-- Menu discreto no canto superior direito da tela inicial -->
+  <button
+    type="button"
+    class="landing-menu-btn"
+    id="landing-menu-btn"
+    aria-expanded="false"
+    aria-controls="landing-drawer"
+    aria-label="Abrir menu de navegação"
+  >
+    <span class="landing-menu-bar"></span>
+    <span class="landing-menu-bar"></span>
+    <span class="landing-menu-bar"></span>
+  </button>
+
+  <nav class="landing-drawer" id="landing-drawer" aria-label="Navegação do blog Plural">
+    <span class="landing-drawer-label">5 Linguagens</span>
+    <a class="landing-drawer-link" href="post.html?id=twolostkids-direcao-de-arte">Publicitária <span aria-hidden="true">→</span></a>
+    <a class="landing-drawer-link" href="post.html?id=gawx-linguagem-fotografica">Fotográfica <span aria-hidden="true">→</span></a>
+    <a class="landing-drawer-link" href="post.html?id=abstract-ian-spalter-instagram">Documental <span aria-hidden="true">→</span></a>
+    <a class="landing-drawer-link" href="post.html?id=frank-ocean-nights-blonde">Poética <span aria-hidden="true">→</span></a>
+    <a class="landing-drawer-link" href="post.html?id=fromkieran-posters-alternativos">Ficção <span aria-hidden="true">→</span></a>
+
+    <span class="landing-drawer-label">Blog</span>
+    <a class="landing-drawer-link" href="#album-da-semana">Álbum da semana <span aria-hidden="true">→</span></a>
+    <a class="landing-drawer-link" href="sobre.html">Sobre <span aria-hidden="true">→</span></a>
+    <a class="landing-drawer-link" href="contato.html">Contato <span aria-hidden="true">→</span></a>
+  </nav>
+
+  <!-- ======================================================================
+       1. PRIMEIRA TELA: APENAS "Plural" + CÍRCULO GIRATÓRIO COM TRACINHOS
+       Os tracinhos giram suavemente; a palavra "Plural" fica parada no centro.
+       ====================================================================== -->
+  <section id="inicio" class="plural-landing" aria-label="Abertura interativa do blog Plural">
+    <div class="plural-circle-wrap" aria-label="Plural">
+      <h1 class="sr-only">Plural</h1>
+
+      <!-- Círculo com marcações radiais (régua circular) girando lentamente em loop -->
+      <svg class="plural-dial-svg" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="260" cy="260" r="222" fill="none" stroke="#00FF00" stroke-width="1.4" stroke-opacity="0.75" />
+        <g stroke="#00FF00" stroke-linecap="round">
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(0 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(10 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(20 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(30 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(40 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(50 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(60 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(70 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(80 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(90 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(100 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(110 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(120 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(130 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(140 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(150 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(160 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(170 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(180 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(190 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(200 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(210 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(220 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(230 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(240 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(250 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(260 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(270 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(280 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(290 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(300 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(310 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(320 260 260)" />
+          <line x1="260" y1="20" x2="260" y2="38" stroke-width="1.6" transform="rotate(330 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(340 260 260)" />
+          <line x1="260" y1="26" x2="260" y2="38" stroke-width="1.1" transform="rotate(350 260 260)" />
+        </g>
+      </svg>
+
+      <!-- Palavra "Plural" parada e legível no centro, com efeito de pontinhos no hover/toque -->
+      <canvas
+        id="plural-canvas"
+        class="plural-canvas"
+        role="img"
+        aria-label="Plural"
+      ></canvas>
+    </div>
+  </section>
+
+  <!-- CABEÇALHO FIXO COM MENU DE ABAS DAS 5 LINGUAGENS (aparece logo abaixo da capa) -->
+  <header class="site-header">
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+        <span class="marquee-item">adageovb</span>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Plural · adageovb</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Abrir menu de navegação"
+      >
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Navegação principal">
+        <a class="nav-link" href="index.html" aria-current="page">Início</a>
+        <a class="nav-link" href="#album-da-semana">Álbum da semana</a>
+        <a class="nav-link" href="sobre.html">Sobre</a>
+        <a class="nav-link" href="contato.html">Contato</a>
+      </nav>
+    </div>
+
+    <!-- Menu fixo de abas das 5 linguagens (carrossel horizontal no mobile) -->
+    <nav class="tabs-strip" aria-label="Abas das 5 linguagens de design">
+      <div class="tabs-strip-inner">
+        <a class="lang-tab" href="post.html?id=twolostkids-direcao-de-arte" data-lang-tab="publicitaria" style="--tab-color:#3CD261; --tab-text:#000000; --tab-border:#000000;">
+          <span class="lang-tab-dot" aria-hidden="true"></span> Publicitária
+        </a>
+        <a class="lang-tab" href="post.html?id=gawx-linguagem-fotografica" data-lang-tab="fotografia" style="--tab-color:#000000; --tab-text:#FFFFFF; --tab-border:#FFFFFF;">
+          <span class="lang-tab-dot" aria-hidden="true"></span> Fotográfica
+        </a>
+        <a class="lang-tab" href="post.html?id=abstract-ian-spalter-instagram" data-lang-tab="documental" style="--tab-color:#FFFFFF; --tab-text:#12151E; --tab-border:#12151E;">
+          <span class="lang-tab-dot" aria-hidden="true"></span> Documental
+        </a>
+        <a class="lang-tab" href="post.html?id=frank-ocean-nights-blonde" data-lang-tab="poetica" style="--tab-color:#0068FF; --tab-text:#FFFFFF; --tab-border:#00FF00;">
+          <span class="lang-tab-dot" aria-hidden="true"></span> Poética
+        </a>
+        <a class="lang-tab" href="post.html?id=fromkieran-posters-alternativos" data-lang-tab="ficcao" style="--tab-color:#6B1010; --tab-text:#F05A23; --tab-border:#F05A23;">
+          <span class="lang-tab-dot" aria-hidden="true"></span> Ficção
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ====================================================================
+         2. APRESENTAÇÃO EDITORIAL (Prancha 1 do "blog ada.ai")
+         ==================================================================== -->
+    <section id="apresentacao" class="hero-grid-wrapper" aria-label="Apresentação editorial do blog Plural">
+      <div class="hero-grid">
+        <!-- Coluna 1: Espiral "design" ampliada girando em sentidos alternados -->
+        <div class="hero-spiral-cell">
+          <div class="design-spiral-box" role="img" aria-label="Arte tipográfica em espiral repetindo a palavra design em quatro anéis concêntricos girando nos sentidos horário e anti-horário.">
+            <svg class="design-spiral-svg" viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <path id="ring-1" d="M 220,220 m -186,0 a 186,186 0 1,1 372,0 a 186,186 0 1,1 -372,0" />
+                <path id="ring-2" d="M 220,220 m -140,0 a 140,140 0 1,1 280,0 a 140,140 0 1,1 -280,0" />
+                <path id="ring-3" d="M 220,220 m -98,0 a 98,98 0 1,1 196,0 a 98,98 0 1,1 -196,0" />
+                <path id="ring-4" d="M 220,220 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0" />
+              </defs>
+
+              <g class="spiral-ring spiral-ring--1">
+                <text class="spiral-text" font-size="38" fill="#00FF00" stroke="#0068FF" stroke-width="0.35">
+                  <textPath href="#ring-1" startOffset="0%">design   design   design   design   design   </textPath>
+                </text>
+              </g>
+
+              <g class="spiral-ring spiral-ring--2">
+                <text class="spiral-text" font-size="30" fill="#FF0000" stroke="#0068FF" stroke-width="0.25">
+                  <textPath href="#ring-2" startOffset="0%">design   design   design   design   design   </textPath>
+                </text>
+              </g>
+
+              <g class="spiral-ring spiral-ring--3">
+                <text class="spiral-text" font-size="22" fill="#8A1C7C">
+                  <textPath href="#ring-3" startOffset="0%">design   design   design   design   </textPath>
+                </text>
+              </g>
+
+              <g class="spiral-ring spiral-ring--4">
+                <text class="spiral-text" font-size="15" fill="#FF6DB0">
+                  <textPath href="#ring-4" startOffset="0%">design   design   design   design   </textPath>
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          <a class="hero-accent-bar" href="#linguagens">
+            <span>OBSERVATÓRIO VISUAL</span>
+            <span>5 LINGUAGENS</span>
+          </a>
+        </div>
+
+        <!-- Coluna 2: Manifesto editorial -->
+        <div class="hero-about-cell">
+          <article class="about-blue-card">
+            <div class="about-blue-header">
+              <h2 class="about-blue-title">PLURAL</h2>
+              <div class="stars-row" aria-hidden="true">
+                <svg class="star-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="18,2 22.8,12.4 34,13.6 25.6,21.2 27.9,32.5 18,26.8 8.1,32.5 10.4,21.2 2,13.6 13.2,12.4" fill="#FF9528" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <svg class="star-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="18,2 22.8,12.4 34,13.6 25.6,21.2 27.9,32.5 18,26.8 8.1,32.5 10.4,21.2 2,13.6 13.2,12.4" fill="#FF9528" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <svg class="star-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="18,2 22.8,12.4 34,13.6 25.6,21.2 27.9,32.5 18,26.8 8.1,32.5 10.4,21.2 2,13.6 13.2,12.4" fill="#FF9528" stroke="#000000" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="about-blue-body">
+              <p>
+                O <span class="magic-design" data-design-word>design</span> transforma a nossa vida todos os dias. O nosso objetivo é partilhar ideias e referências que enriqueçam o seu trabalho e o seu olhar sobre o mundo. Não precisa ser designer para visitar nosso blog, basta ser um observador curioso da vida à sua volta.
+              </p>
+
+              <p class="about-blue-note">
+                Aqui falamos sobre tudo, até porque tudo é <span class="magic-design" data-design-word>design</span>.
+              </p>
+
+              <a class="about-blue-cta" href="sobre.html">
+                Quem está por trás disso →
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Coluna 3: Destaque rápido do espaço pessoal Álbum da Semana -->
+        <aside class="hero-album-cell" aria-label="Destaque do álbum da semana">
+          <span class="album-badge">ALBUM DA SEMANA</span>
+
+          <a
+            class="album-card-link"
+            href="https://open.spotify.com/intl-pt/album/7HX15HETUMcxtjGhDl0dxd?si=iM4xRNOdTTKJVlLgkmP0QA"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cms-album-spotify
+            aria-label="Ouvir Portals//polarities (deluxe), de Night Tapes, no Spotify"
+          >
+            <div class="album-frame">
+              <img
+                src="assets/img/night-tapes-portals.jpg"
+                alt="Capa do álbum Portals//polarities (deluxe) de Night Tapes em azul luminoso."
+                data-cms-album-capa
+              >
+            </div>
+            <div class="album-caption">
+              <strong data-cms-album-titulo>Portals//polarities (deluxe)</strong>
+              <span data-cms-album-artista>Night Tapes</span>
+            </div>
+          </a>
+
+          <a class="btn-listen-spotify" href="#album-da-semana">
+            Recomendar um álbum
+          </a>
+        </aside>
+      </div>
+
+      <!-- Faixa inferior: Relógio de Brasília e Data -->
+      <div class="hero-status-bar">
+        <div class="hero-status-left">
+          <span>Brasília · Estudos visuais em 5 linguagens de design.</span>
+        </div>
+
+        <div class="clock-box" aria-live="off">
+          <div class="clock-group">
+            <span class="clock-label">horario de brasilia</span>
+            <time class="clock-value" data-clock-time>--:--:--</time>
+          </div>
+          <div class="clock-group clock-group--right">
+            <span class="clock-label">data</span>
+            <time class="clock-value" data-clock-date>--/--/----</time>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. AS 5 LINGUAGENS EM CARDS (CADA UMA ABRE SUA PRÓPRIA ABA/PÁGINA)
+         ==================================================================== -->
+    <section id="linguagens" class="posts-section" aria-labelledby="titulo-linguagens">
+      <header class="section-header">
+        <span class="section-kicker">5 linguagens</span>
+        <h2 class="section-title" id="titulo-linguagens">
+          Estudos de caso por linguagem de <span class="magic-design" data-design-word>design</span>
+        </h2>
+        <p class="section-subtitle">
+          Escolha uma das 5 linguagens — Publicitária, Fotográfica, Documental, Poética ou Ficção — para abrir sua página dedicada com paleta e elementos próprios.
+        </p>
+      </header>
+
+      <div class="controls-bar" role="search" aria-label="Buscar e filtrar linguagens do blog">
+        <div class="search-box">
+          <label class="search-label" for="search-input">Buscar por título</label>
+          <div class="search-input-wrap">
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Ex.: Frank Ocean, GAWX, Fromkieran, Abstract..."
+              autocomplete="off"
+            >
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear-btn"
+              aria-label="Limpar busca"
+            >
+              limpar ×
+            </button>
+          </div>
+        </div>
+
+        <div class="filters-group" id="category-filters" role="group" aria-label="Filtrar artigos por linguagem">
+          <!-- Botões gerados dinamicamente por js/main.js -->
+        </div>
+      </div>
+
+      <p class="results-meta" id="results-meta" aria-live="polite"></p>
+
+      <div class="posts-grid" id="posts-grid">
+        <noscript>
+          <div class="empty-state">
+            <h3>JavaScript desativado</h3>
+            <p>Ative o JavaScript no navegador para carregar as 5 linguagens definidas em <code>js/posts.js</code>.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. ESPAÇO PESSOAL: ÁLBUM DA SEMANA + RECOMENDAÇÕES DOS VISITANTES
+         ==================================================================== -->
+    <section class="album-personal-section" id="album-da-semana" aria-labelledby="titulo-album-pessoal">
+      <header class="section-header">
+        <span class="section-kicker">Espaço pessoal · adageovb</span>
+        <h2 class="section-title" id="titulo-album-pessoal">Álbum da semana</h2>
+        <p class="section-subtitle">
+          Um espaço pessoal fora das linguagens para compartilhar o disco que está no repeat durante a semana — e receber suas indicações para as próximas escutas.
+        </p>
+      </header>
+
+      <div class="album-personal-grid">
+        <article class="album-showcase-card">
+          <div class="album-showcase-top">
+            <img
+              class="album-showcase-cover"
+              src="assets/img/night-tapes-portals.jpg"
+              alt="Capa do álbum Portals//polarities (deluxe), da banda Night Tapes."
+              data-cms-album-capa
+            >
+            <div class="album-showcase-meta">
+              <span class="album-badge" data-cms-album-selo>NO REPEAT ESTA SEMANA</span>
+              <h3 data-cms-album-titulo>Portals//polarities (deluxe)</h3>
+              <p class="album-showcase-artist" data-cms-album-artista>Night Tapes</p>
+              <p data-cms-album-descricao>
+                Dream pop eletrônico com sintetizadores etéreos, textura noturna e atmosfera perfeita para acompanhar longas sessões de criação.
+              </p>
+              <a
+                class="btn-listen-spotify"
+                href="https://open.spotify.com/intl-pt/album/7HX15HETUMcxtjGhDl0dxd?si=iM4xRNOdTTKJVlLgkmP0QA"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cms-album-spotify
+              >
+                ▶ Ouvir no Spotify ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="album-rec-form-card">
+          <h3>Recomende um álbum para eu ouvir</h3>
+          <p>
+            Tem um disco marcante que merece entrar na minha fila de escuta? Deixe sua indicação abaixo.
+          </p>
+
+          <form id="album-rec-form" novalidate>
+            <div class="album-form-row">
+              <div class="form-group">
+                <label class="form-label" for="rec-album">Álbum *</label>
+                <input
+                  type="text"
+                  id="rec-album"
+                  name="album"
+                  class="form-control"
+                  placeholder="Ex.: Currents, Blonde, In Rainbows..."
+                  aria-describedby="erro-rec-album"
+                  aria-invalid="false"
+                  required
+                >
+                <p class="form-error" id="erro-rec-album" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rec-artista">Artista *</label>
+                <input
+                  type="text"
+                  id="rec-artista"
+                  name="artista"
+                  class="form-control"
+                  placeholder="Ex.: Tame Impala, Radiohead..."
+                  aria-describedby="erro-rec-artista"
+                  aria-invalid="false"
+                  required
+                >
+                <p class="form-error" id="erro-rec-artista" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="rec-nome">Seu nome (opcional)</label>
+              <input
+                type="text"
+                id="rec-nome"
+                name="nome"
+                class="form-control"
+                placeholder="Como você prefere ser creditado(a)"
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="rec-extra">Link ou comentário (opcional)</label>
+              <textarea
+                id="rec-extra"
+                name="extra"
+                rows="3"
+                class="form-control"
+                placeholder="Cole o link do Spotify/YouTube ou conte por que esse álbum é especial..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              Enviar recomendação <span aria-hidden="true">→</span>
+            </button>
+
+            <div class="form-feedback" id="album-rec-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ GLOBAL COM SEÇÃO DE CONTATO (E-MAIL + INSTAGRAM) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h2>Plural · adageovb</h2>
+        <p>
+          Blog editorial dedicado às 5 linguagens de design, cultura visual e referências autorais.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Navegação</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="post.html?id=twolostkids-direcao-de-arte">Publicitária</a></li>
+          <li><a href="post.html?id=gawx-linguagem-fotografica">Fotográfica</a></li>
+          <li><a href="post.html?id=abstract-ian-spalter-instagram">Documental</a></li>
+          <li><a href="post.html?id=frank-ocean-nights-blonde">Poética</a></li>
+          <li><a href="post.html?id=fromkieran-posters-alternativos">Ficção</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" aria-label="Contato direto com adageovb">
+        <h2>Contato</h2>
+        <p data-cms-contato-chamada>Quer conversar ou trabalhar junto? Me chama.</p>
+        <ul class="footer-contact-list">
+          <li>
+            <a class="footer-contact-link" href="mailto:adageovb@gmail.com" aria-label="Enviar e-mail para adageovb@gmail.com">
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M22 6l-10 7L2 6" />
+              </svg>
+              <span>adageovb@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a class="footer-contact-link" href="https://www.instagram.com/adageovb" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil @adageovb no Instagram em nova aba">
+              <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>@adageovb ↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-strip">
+      Plural por adageovb · Aqui falamos sobre tudo, até porque tudo é <span class="magic-design" data-design-word>design</span>.
+    </div>
+  </footer>
+
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

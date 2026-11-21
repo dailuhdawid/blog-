@@ -1,0 +1,49 @@
+{
+  "id": "fromkieran-posters-alternativos",
+  "nomeCurto": "Ficção",
+  "titulo": "Linguagem de ficção nos pôsteres alternativos de Fromkieran",
+  "subtitulo": "Curadoria semanal de artistas de pôsteres alternativos (não oficiais): composição, cor e tipografia experimental em Duna e The Drama.",
+  "categoria": "Linguagem ficção",
+  "tema": "ficcao",
+  "data": "05 nov 2026",
+  "dataISO": "2026-11-05",
+  "tempoLeitura": "4 min de leitura",
+  "autor": "adageovb",
+  "imagemCapa": "assets/img/poster-duna.jpg",
+  "altCapa": "Pôster alternativo de Duna em vermelho vibrante e amarelo com tipografia japonesa e um recorte horizontal destacando os olhos azuis sob o deserto.",
+  "corCard": "#6B1010",
+  "corTextoCard": "#F05A23",
+  "resumo": "Nesta seção, toda semana destacamos um artista de pôsteres alternativos (não oficiais) de cinema. Começamos por Fromkieran e suas releituras de Duna e The Drama.",
+  "sinteseTecnica": "Linguagem: Ficção · Proposta editorial: curadoria semanal de artistas de pôsteres alternativos (não oficiais) · Suporte: cartaz vertical (proporção 3:4) para impressão e exibição digital · Recursos-chave: contraste de escala, sobreposição tipográfica e recorte dramático.",
+  "artboard": {
+    "tag": "Linguagem ficção",
+    "artista": "Artista: fromkieran",
+    "artistaHandle": "@fromkieran",
+    "artistaContatoUrl": "https://x.com/fromkieran?s=20",
+    "tituloPainel": "POSTERS ALTERNATIVOS",
+    "textoSidebar": "A proposta desta seção é destacar, toda semana, um artista que produz pôsteres alternativos (não oficiais) de cinema. Enquanto o circuito comercial costuma padronizar cartazes em composições piramidais de elenco, o pôster alternativo resgata a peça gráfica como síntese simbólica da obra. Nas criações de Fromkieran, cor extrema, recortes fechados e tipografia em camadas traduzem a atmosfera psicológica e visual de cada filme em um único plano.",
+    "letterboxdUrl": "https://boxd.it/4tORz",
+    "posters": [
+      {
+        "titulo": "DUNA 2",
+        "ano": "2024",
+        "diretor": "Denis Villeneuve",
+        "img": "assets/img/poster-duna.jpg",
+        "alt": "Pôster alternativo de Duna criado por Fromkieran em vermelho intenso, tipografia japonesa amarela e figura solitária diante do verme da areia."
+      },
+      {
+        "titulo": "THE DRAMA",
+        "ano": "2026",
+        "diretor": "Kristoffer Borgli",
+        "img": "assets/img/poster-the-drama.jpg",
+        "alt": "Pôster alternativo de The Drama criado por Fromkieran com retrato sombrio, recorte de olhos e repetição tipográfica em magenta."
+      }
+    ]
+  },
+  "conteudo": [
+    "Na linguagem de ficção, o design gráfico tem a função de materializar mundos imaginários e antecipar o pacto emocional entre a obra e o espectador. Pensando nisso, a proposta desta seção no Plural é escolher toda semana um artista que crie pôsteres alternativos (não oficiais) — peças independentes que escapam das fórmulas comerciais de divulgação para explorar metáfora visual, mistério e impacto sensorial no formato vertical clássico (proporção 3:4).",
+    "No destaque desta semana, analisamos o trabalho de Fromkieran. Na releitura de 'Duna', a estrutura é dividida em dois blocos horizontais de alto impacto. A metade superior utiliza um campo sólido de vermelho-alaranjado intenso que evoca calor extremo e perigo; sobre ele, apenas uma faixa retangular revela os olhos azuis do protagonista, acompanhados por caracteres japoneses em amarelo vibrante que geram contraste cromático imediato. Na metade inferior, o contraste de escala — uma figura humana minúscula diante da imensidão do verme da areia — comunica a grandiosidade épica da narrativa sem depender de excesso de personagens.",
+    "Já no cartaz de 'The Drama' (Kristoffer Borgli), o registro visual migra da ficção épica para a tensão psicológica. A paleta fecha em tons escuros e dessaturados, enquanto um recorte retangular de outro olhar é sobreposto ao rosto principal, sugerindo duplicidade e conflito interno. A tipografia cumpre papel expressivo: o título se repete em diferentes pesos, escalas e estilos (misturando sans-serif condensada e caligráfica em magenta), criando ruído visual proposital e sensação de ansiedade.",
+    "Comparar as duas peças evidencia como o domínio técnico da linguagem de ficção depende da coerência entre gênero narrativo e solução gráfica. Em vez de aplicar uma fórmula fixa, o designer ajusta hierarquia visual (a ordem em que o olho percorre os elementos), temperatura de cor e comportamento tipográfico para que cada cartaz funcione como extensão legítima do universo do filme."
+  ]
+}

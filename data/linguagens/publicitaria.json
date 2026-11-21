@@ -1,0 +1,42 @@
+{
+  "id": "twolostkids-direcao-de-arte",
+  "nomeCurto": "Publicitária",
+  "titulo": "Linguagem publicitária e direção de arte autoral em @twolostkids",
+  "subtitulo": "Como a composição, a cor e o cenário substituem o modelo tradicional de oferta direta nas campanhas de Thali & Gabi.",
+  "categoria": "Linguagem publicitária",
+  "tema": "publicitaria",
+  "data": "18 nov 2026",
+  "dataISO": "2026-11-18",
+  "tempoLeitura": "4 min de leitura",
+  "autor": "adageovb",
+  "imagemCapa": "assets/img/twolostkids-gemini.jpg",
+  "altCapa": "Campanha Google Gemini por Thali e Gabi (@twolostkids): duas modelos na praia segurando camarões gigantes vermelhos sob luz quente e enquadramento pop.",
+  "corCard": "#3CD261",
+  "corTextoCard": "#000000",
+  "resumo": "Na linguagem publicitária contemporânea, a direção de arte constrói atmosfera antes de apresentar o produto. Analisamos o portfólio das irmãs @twolostkids em campanhas para Google Gemini e Veja.",
+  "sinteseTecnica": "Linguagem: Publicitária · Função: construção de desejo e posicionamento de marca · Suporte: redes sociais (feed vertical/quadrado) e campanhas digitais · Recursos-chave: direção de arte autoral, paleta saturada e composição centrada em atmosfera.",
+  "artboard": {
+    "tag": "Linguagem publicitária",
+    "nomeDestaque": "Thali & Gabi",
+    "arroba": "@TWOLOSTKIDS",
+    "bioOriginal": "São irmãs e, desde 2012, usam o perfil como portfólio. Segundo a Elle Brasil, dirigem, roteirizam, editam e atuam nos próprios projetos, e já trabalharam com Samsung, Asics, Sallve e Amaro. Citam como inspirações Agnès Varda, Vera Chytilová e a dupla Kastor & Pollux. A representatividade asiática é parte central do trabalho.",
+    "textoCentroOriginal": [
+      "A publicidade tradicional costuma parecer um panfleto: produto no centro, oferta em destaque, pouca atmosfera. A direção de arte conceitual e autoral faz o caminho oposto. O produto entra em um universo estético, e quem olha recebe, antes de tudo, uma sensação.",
+      "É o que se vê no perfil @twolostkids. Composição, cor e cenário contam a ideia, e o estilo é reconhecido antes mesmo da marca. A estética deixa de ser enfeite e passa a ser a própria mensagem."
+    ],
+    "imgInstagram": "assets/img/twolostkids-ig.jpg",
+    "altInstagram": "Captura do perfil do Instagram @twolostkids mostrando o grid colorido e autoral das irmãs Thalita e Gabriela Zukeram.",
+    "campanha1Img": "assets/img/twolostkids-gemini.jpg",
+    "campanha1Legenda": "GOOGLE GEMINI x twolostkids",
+    "campanha1Alt": "Foto de campanha Google Gemini x twolostkids na praia com estética analógica saturada.",
+    "campanha2Img": "assets/img/twolostkids-veja.jpg",
+    "campanha2Legenda": "VEJA x @twolostkids",
+    "campanha2Alt": "Foto de campanha VEJA x @twolostkids destacando um tênis amarelo com detalhe lilás em enquadramento dinâmico."
+  },
+  "conteudo": [
+    "A linguagem publicitária tem como função central persuadir, gerar reconhecimento de marca e criar vínculo com um público específico. Durante décadas, o padrão dominante seguiu a lógica do varejo direto: produto isolado no centro, chamada promocional em primeiro plano e baixa construção de cenário. No ambiente digital atual — dominado pelo feed mobile e pela disputa por segundos de atenção — esse formato perdeu força, abrindo espaço para a direção de arte conceitual, que organiza cor, figurino, enquadramento e narrativa para comunicar o valor da marca pela atmosfera.",
+    "As peças escolhidas para esta análise pertencem ao portfólio de Thalita e Gabriela Zukeram (@twolostkids), dupla que desde 2012 dirige, roteiriza, edita e atua nos próprios projetos. Na campanha para o Google Gemini, o suporte digital recebe uma imagem de forte contraste cromático — amarelo quente nas camisetas e vermelho vibrante nos camarões gigantes — sob granulação que remete ao filme analógico. O estranhamento bem-humorado retém o olhar de um público jovem conectado à cultura pop, sem precisar recorrer a blocos pesados de texto promocional.",
+    "Já na campanha para a Veja, a composição trabalha um enquadramento em contra-plongée (ângulo de baixo para cima) que valoriza o movimento e coloca o calçado amarelo em primeiro plano com fundo limpo. Essa escolha resolve duas necessidades técnicas ao mesmo tempo: garante leitura imediata do produto em telas pequenas de smartphone e mantém coerência com a identidade visual solar e autoral da dupla, sustentada também por referências cinematográficas como Agnès Varda e Vera Chytilová.",
+    "No conjunto do perfil, a tipografia aplicada nas capas e nos créditos costuma aparecer de forma expressiva e modular, sempre subordinada à fotografia e à paleta de cada campanha. O repertório de @twolostkids demonstra com clareza um princípio essencial do design publicitário: quando forma, cor, cenário e representatividade operam de maneira integrada, a estética deixa de ser acabamento superficial e passa a conduzir a própria mensagem comercial."
+  ]
+}
